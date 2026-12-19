@@ -252,7 +252,26 @@ dialog{position:fixed;inset:0;padding:0;margin:auto;max-height:92dvh;width:min(9
  #membership .storeLink{min-width:8.7rem}
 }
 @media(max-width:22rem){.storeLink{gap:.22rem}.storeLink svg{width:1.24rem;height:1.24rem}.storeLink b{font-size:.84rem}}
-</style><link rel="stylesheet" href="languages.css"><script src="languages.js?v=auto1"></script></head>
+html[data-store="ios"] .storeLink.android,
+html[data-store="android"] .storeLink.ios{display:none}
+html[data-store] .storeLink{width:min(100%,13rem);gap:.6rem;min-height:3.75rem}
+html[data-store] .storeLink svg{width:1.75rem;height:1.75rem}
+html[data-store] .storeLink b{font-size:1.08rem}
+</style><link rel="stylesheet" href="languages.css"><script src="languages.js?v=auto1"></script><script>
+// Run before the first paint. Unknown devices keep both store links.
+(() => {
+ const ua = navigator.userAgent || ''
+ const platform = navigator.userAgentData?.platform || ''
+ const root = document.documentElement
+ if (/Windows Phone/i.test(ua)) return
+ if (/\bAndroid\b/i.test(ua) || platform === 'Android') {
+  root.dataset.store = 'android'
+ } else if (/\b(iPhone|iPad|iPod)\b/i.test(ua) || platform === 'iOS' ||
+            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+  root.dataset.store = 'ios'
+ }
+})()
+</script></head>
 <body id="top">
 <a class="skip" href="#main">Pozelle</a>
 <main class="site"><div class="mast">
