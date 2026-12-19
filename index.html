@@ -32,7 +32,178 @@ dialog{position:fixed;inset:0;padding:0;margin:auto;max-height:92dvh;width:min(9
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:after,*:before{animation:none!important;transition:none!important}}
 @media(min-width:49.01rem) and (max-width:55rem){.actions{gap:.9rem}.lead .pill{padding:0 1rem}.lead .pill .ic{width:1.03rem}.watch{font-size:.92rem}.tabs{gap:.33rem}.tabs button{padding-inline:.65rem}}
 @media(max-width:21rem){.lead h1{font-size:12vw}.navwrap{height:4rem}.tools{gap:.25rem}.actions{gap:.6rem}.watch{font-size:.875rem}.lead .pill{padding-inline:.85rem;font-size:.875rem}.lead .watch b{height:1.65rem;width:1.65rem}.intro h2,.qa h2{font-size:2rem}}
-</style><link rel="canonical" href="https://demirbey21.github.io/pozelle/index.html"><link rel="alternate" hreflang="tr" href="https://demirbey21.github.io/pozelle/index.html"><link rel="alternate" hreflang="en" href="https://demirbey21.github.io/pozelle/index.html?lang=en"><meta property="og:image" content="https://demirbey21.github.io/pozelle/pozelle-2.webp"><meta property="og:url" content="https://demirbey21.github.io/pozelle/index.html"><link rel="stylesheet" href="portal.css"></head>
+</style><link rel="canonical" href="https://demirbey21.github.io/pozelle/index.html"><link rel="alternate" hreflang="tr" href="https://demirbey21.github.io/pozelle/index.html"><link rel="alternate" hreflang="en" href="https://demirbey21.github.io/pozelle/index.html?lang=en"><meta property="og:image" content="https://demirbey21.github.io/pozelle/pozelle-2.webp"><meta property="og:url" content="https://demirbey21.github.io/pozelle/index.html"><link rel="stylesheet" href="portal.css"><link rel="preload" as="image" href="hero22.webp"><style>/* Pozelle opening film — the app's 1.96s curtain, rising wordmark and split exposure. */
+.mast{--cream:#f4e6d5;background:radial-gradient(ellipse at 74% 20%,#080607 6%,#1c1013 65%,#321922);color:var(--cream);position:relative}
+.mast .brand,.splash{font:600 2.35rem/1 var(--serif);letter-spacing:-.045em}
+.mast .flower{display:none}
+.mast .plus{background:#fff1;border:1px solid #f4e6d561;color:var(--cream)}
+.mast .plus .ic,.mast .lead h1 em{color:#f6b5bc}
+.mast .hero{position:relative;grid-template-columns:52% 48%;padding:clamp(1rem,4svh,3.75rem) 0 clamp(4rem,10svh,7.5rem)}
+.mast .lead{grid-area:1/1;padding:0}
+.mast .lead h1{font-size:min(6.75vw,6.25rem);line-height:1.04;letter-spacing:-.072em}
+.mast .lead p{color:#e4d3cd;max-width:26em}
+.mast .lead .rose{background:var(--cream);color:#251319;min-width:9.5em}
+.mast .watch:hover,.mast nav>*:hover,.mast .lang:hover{color:#f9bcc7}
+.mast .watch:hover b{background:#f9bcc7;color:#29151a;border-color:#f9bcc7}
+.mast .lead .rose:hover{background:#ffd2d8}
+.filmScene{position:relative;grid-area:1/2;width:min(100%,max(26rem,60svh),36rem);justify-self:center;aspect-ratio:.94}
+.wtFilm{position:absolute;inset:0;mix-blend-mode:screen}
+.wtFilm i{position:absolute;inset:6% auto auto -2%;width:58%;height:106%;background:url(hero22.webp) 0 0/200% 100%;mix-blend-mode:screen;mask-image:linear-gradient(transparent,#000 8%,#000 64%,transparent 100%)}
+.wtFilm i+i{background-position:100% 0;filter:saturate(.47);transform:translateX(81%)}
+.wtFilm b{position:absolute;left:17%;top:13%;width:33%;aspect-ratio:1;border:1px solid #ffdac3;border-radius:7px;opacity:0}
+.wtFilm u{position:absolute;inset:0;background:linear-gradient(90deg,transparent 33%,#fff1 33.2%,transparent 33.45% 66%,#fff1 66.2%,transparent 66.45%),linear-gradient(transparent 33%,#fff1 33.2%,transparent 33.45% 66%,#fff2 66.2%,transparent 66.45%)}
+.wtFinder{position:absolute;inset:0;z-index:2;pointer-events:none;--tick:linear-gradient(currentColor 0 0);background:var(--tick) left top,var(--tick) left bottom,var(--tick) right top,var(--tick) right bottom,var(--tick) left top,var(--tick) left bottom,var(--tick) right top,var(--tick) right bottom;background-size:7% 2px,7% 2px,7% 2px,7% 2px,2px 6%,2px 6%,2px 6%,2px 6%;background-repeat:no-repeat}
+.wtStars{position:absolute;inset:68% 0 2%;pointer-events:none}
+.wtStars i{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffead7;animation:wtStar 4s 2;opacity:0}
+.again,.tourPlay{position:absolute;display:grid;place-items:center;border-radius:50%;width:2.75rem;height:2.75rem;background:#1c101395;color:white;z-index:3;bottom:4%;right:4%;border:1px solid #ffffff5c}
+.again:hover,.tourPlay:hover{background:#160f12}
+.curtain,.splash,.skipFilm{display:none}
+.playing .navwrap{z-index:12}
+.playing .navwrap>:not(.brand),.playing .lead{animation:wtUp .45s 2.25s both}
+.playing .brand{animation:wtRise 2.5s both}
+.playing .curtain,.playing .splash{display:grid;place-items:center;position:fixed;inset:0;z-index:10;pointer-events:none}
+.playing .curtain{background:linear-gradient(0deg,#160e10 30%,#8f5b61 49%,#f9f5f4 67%);background-size:100% 360%;animation:wtCurtain 1.96s both}
+.playing .splash{color:#161115;font-size:clamp(2.7rem,min(12.7vw,9svh),6rem);animation:wtWord 1.96s both}
+.playing .skipFilm{display:block;position:absolute;right:3%;top:1rem;z-index:14;padding:.7rem 1.15rem;color:#fff;background:#1c1013c9;border-radius:2rem;font-size:.9rem}
+.playing .filmScene{animation:wtIn .68s 2.01s both}
+.playing .wtFilm i{animation:wtIn .56s 2.03s both}
+.playing .wtFilm i+i{animation:wtShift 3.1s 4.25s both}
+.playing .wtFilm b{animation:wtFocus 2.44s 2.82s both}
+.playing .actions{animation:wtUp .43s 2.43s both}
+@keyframes wtCurtain{0%,66%{background-position:0 0}94%{background-position:0 100%;opacity:1}100%{background-position:0 100%;opacity:0;visibility:hidden}}
+@keyframes wtWord{0%,68%{opacity:1}83%,100%{opacity:0;visibility:hidden}}
+@keyframes wtRise{0%,65%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(var(--zoom))}73%,78%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(var(--zoom))}100%{opacity:1;transform:none}}
+@keyframes wtIn{from{opacity:0}to{opacity:1}}
+@keyframes wtUp{from{transform:translateY(13px);opacity:0}}
+@keyframes wtShift{0%{opacity:0;transform:translateX(0)}36%,62%{opacity:.78;transform:translateX(0)}88%,100%{opacity:1;transform:translateX(81%)}}
+@keyframes wtFocus{0%{opacity:0;transform:scale(1.45)}20%,68%{opacity:1;transform:scale(1)}45%{transform:scale(.91)}100%{opacity:0}}
+@keyframes wtStar{0%,100%{opacity:0;transform:translateY(12px) scale(.5)}50%{opacity:.67;transform:translateY(-14px)}}
+@media(max-width:62rem){
+ .mast nav.open{color:var(--ink)}.mast nav.open>*:hover{color:var(--pink)}
+ .mast .brand{font-size:1.95rem}
+}
+@media(max-width:49rem){
+ .mast .hero{grid-template-columns:100%;padding:clamp(1rem,2.8svh,2rem) 0 clamp(2.5rem,6svh,4.5rem);gap:clamp(1.6rem,4.8svh,3rem)}
+ .filmScene{grid-area:1/1;width:min(100%,max(15.5rem,44svh),26rem)}
+ .mast .lead{grid-area:2/1;width:100%}
+ .mast .lead h1{font-size:clamp(2.4rem,min(12.2vw,6.3svh),4.6rem)}
+ .mast .lead h1 em{font-size:1.05em}
+ .mast .lead p{display:none}
+ .mast .actions{margin-top:clamp(1rem,3svh,2rem)}
+ .mast .actions .rose{min-width:0;padding-inline:1.85rem}
+ .mast .brand{font-size:clamp(1.5rem,7.8vw,2rem)}
+ .wtStars{inset:62% 0 1%}
+ .mast .navwrap{height:clamp(4rem,8.6svh,5rem)}
+}
+@media(max-width:23rem){.mast .actions .rose{padding-inline:1.2rem}.mast .plus{padding-inline:.6rem}}
+@media(prefers-reduced-motion:reduce){.wtStars,.again{display:none}}
+.tour{display:grid;grid-template-columns:48% 48%;grid-template-rows:1fr 1fr;column-gap:4%;padding:clamp(3.2rem,7vw,7.5rem) 0;align-items:center}
+.tourText{grid-area:1/2;align-self:end}
+.tourAction{grid-area:2/2;align-self:start;margin-top:2rem}
+.tourModes{display:flex;gap:.32rem;flex-wrap:wrap;margin-bottom:2rem}
+.tourModes button{border-radius:2rem;padding:.66rem 1.15rem;color:var(--ink);font-weight:600;font-size:.94rem;background:#f5edef}
+.tourModes button[aria-pressed=true]{color:white;background:#722431}
+.tourText h2{font-weight:620;font-size:min(5.15vw,4.8rem);line-height:1.04;letter-spacing:-.066em}
+.tourText h2 em{display:block;color:var(--pink);font-family:var(--serif);font-weight:400;letter-spacing:-.055em;font-size:1.07em}
+.tourText p{font-size:clamp(1rem,1.45vw,1.2rem);margin-top:1.3rem;line-height:1.55;color:var(--muted);max-width:26em;text-wrap:pretty}
+.tourMedia{grid-area:1/1/3/2;width:min(88%,27rem);justify-self:center}
+.screen{position:relative;border-radius:2rem;overflow:hidden;background:#201519;color:white;isolation:isolate;aspect-ratio:4/5;container-type:inline-size}
+.exposures,.exposures>div,.exposures .tile,.seated,.targets,.cut{position:absolute;inset:0}
+.exposures>div{overflow:hidden}
+.tile,.thumbnails span{background-size:201% 201%;background-position:var(--x) var(--y);background-image:var(--image)}
+.ab{position:absolute;inset:4% 4% auto;display:flex;justify-content:space-between}
+.ab button,.scan,.match,.stool{color:white;background:#160d10c9;border-radius:2rem;font-size:.9rem;font-weight:600;padding:.56rem 1rem}
+.ab button[aria-pressed=true],.stool{color:#221a1a;background:white}
+.tourPlay:not(.paused) path+path,.tourPlay.paused path:first-child{display:none}
+.exposures .second{clip-path:inset(0 0 100%);transition:clip-path .85s ease-in-out}
+.after .second{clip-path:inset(0)}
+.after .sweep{position:absolute;inset:-10% 0 auto;height:10%;background:linear-gradient(transparent,#ffffffe6,transparent);opacity:0;animation:wtSweep .85s ease-in-out}
+@keyframes wtSweep{0%{opacity:0}25%,70%{opacity:.85}100%{opacity:0;transform:translateY(1150%)}}
+.call{position:absolute;transform:translate(-50%,-50%);width:.95em;height:.95em;border-radius:50%;background:white;border:.22em solid #722431;animation:wtIn .45s calc(.45s + var(--i)*.3s) both;font-size:clamp(.75rem,3.45cqw,.96rem)}
+.call b{position:absolute;left:1.25em;top:50%;transform:translateY(-50%);width:max-content;max-width:var(--max);padding:.48em .7em;background:#10090cdb;color:white;border-radius:.72em;font-weight:540;line-height:1.18;letter-spacing:-.012em}
+.call.left b{left:auto;right:1.25em}
+.second .call b{background:white;color:#211619}
+.after .first .call,.exposures:not(.after) .second .call{display:none}
+.thumbnails{display:flex;justify-content:center;gap:.8rem;padding-top:1.2rem}
+.thumbnails button{width:16.6%;aspect-ratio:4/5;border-radius:.75rem;position:relative;opacity:.68;min-width:44px}
+.thumbnails button[aria-pressed=true]{box-shadow:0 0 0 3px white,0 0 0 5px #ab345b;opacity:1}
+.thumbnails span{position:absolute;inset:0;border-radius:inherit}
+.thumbnails button:hover{opacity:1}
+.screen .wtFinder{inset:5%;color:#fff9}
+.exposures .chair{background:url(chair22.webp) center/cover}
+.seated{background:url(seated23.webp) center/cover;animation:wtIn .72s 2.22s both}
+.chair .scan,.chair .stool,.chair .match,.chair i{position:absolute}
+.chair .scan{top:8%;left:50%;transform:translateX(-50%);white-space:nowrap;animation:scan 2.2s both}
+.chair i{inset:53% 49% 5% 17%;border:1px solid #fff;border-radius:20px;animation:findStool 2.4s .76s both}
+.chair .stool{top:47%;left:34%;transform:translateX(-50%);animation:detect 1.4s 1.35s both}
+.chair .match{top:10%;right:8%;background:#722431;animation:wtUp .36s 2.68s both}
+@keyframes scan{0%,72%{opacity:1}100%{opacity:0}}
+@keyframes findStool{0%{opacity:0;transform:scale(1.3)}35%,69%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes detect{0%,100%{opacity:0}24%,72%{opacity:1}}
+.screen.live,.screen.scene{aspect-ratio:4/5}
+.live .exposures .shot{width:125%;left:-12.5%;aspect-ratio:1;bottom:auto}
+.targets{animation:wtTrack 4050ms both}
+.targets i{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #ffdfab;border-radius:9px}
+.cut{mask-size:100% 100%;animation:wtGuideMove 4050ms cubic-bezier(.51,0,.23,1) both}
+.cut .tile{animation:wtGuideIn 4050ms both}
+@keyframes wtTrack{0%,26%,100%{opacity:0}6%,20%{opacity:1}}
+@keyframes wtGuideMove{0%,51%{transform:translateX(0)}77%,100%{transform:translateX(var(--shift))}}
+@keyframes wtGuideIn{0%,24%,100%{opacity:0}34%,91%{opacity:1}}
+.static .targets,.static .scan,.static .stool,.static .chair i{display:none}
+.static .exposures *{animation:none!important;transition:none!important}
+.static .cut{display:none}
+.static.guideOn .cut{display:block}
+@media(max-width:62rem){.tourMedia{width:94%}.tourModes button{padding:.68rem .84rem;font-size:.875rem}.tourModes{margin-bottom:1.35rem}}
+@media(max-width:49rem){
+ .tour{display:flex;flex-direction:column;text-align:center;gap:1.6rem}
+ .tourModes{justify-content:center}
+ .tourText h2{font-size:clamp(2.25rem,9.3vw,3.6rem)}
+ .tourText p{margin:1rem auto 0}
+ .tourAction{margin:0;align-self:center}
+ .tourMedia{width:min(100%,24rem)}
+ .screen{border-radius:1.6rem}
+ .call b{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){.exposures *{animation:none!important;transition:none!important}}
+.mast .filmScene{mix-blend-mode:screen}
+.again{right:auto;left:50%;bottom:4%;transform:translateX(-50%);background:#0003}
+.screen.live,.screen.light{aspect-ratio:1}
+.screen.live .shot{inset:0;width:100%}
+.sample b{position:absolute;bottom:5%;left:6%;font-size:1rem;font-weight:600;background:#160d10c9;padding:.55em 1em;border-radius:2em}
+.style .sample .tile{animation:wtIn .22s}
+.light .sample .tile{animation:wtTone 6.8s both}
+.light .sample:after{content:"";position:absolute;inset:-10% 0 auto;height:10%;opacity:0;background:linear-gradient(transparent,#fff9,transparent);animation:wtSweep .85s 1.7s both}
+@keyframes wtTone{0%,25%,100%{filter:brightness(.65) saturate(.52)}37%,86%{filter:none}}
+.style+.thumbnails{gap:clamp(.25rem,.6vw,.6rem)}
+.style+.thumbnails button{min-width:0;width:12%;border-radius:.48rem}
+.style+.thumbnails span{border-radius:inherit}
+.tourModes button{padding-inline:clamp(.8rem,1.2vw,1.15rem);min-height:44px}
+@media(max-width:70rem){.tourModes button{padding-inline:.7rem;font-size:.875rem}}
+@media(max-width:62rem){.tourModes{max-width:22rem}.tourModes button{flex:auto}}
+@media(max-width:49rem){.tourModes{margin-inline:auto}.tourText{width:100%}}
+@media(max-width:24rem){.tourModes{max-width:18rem}}
+@media(prefers-reduced-motion:reduce){.light .sample:after{display:none}}
+.mast .again{inset:4% 4% auto auto;transform:none}
+.ab{inset:auto auto 3% 4%;gap:.32rem}
+.pose .tourPlay{bottom:3%}
+.ab button{height:44px}
+.pose .call b{overflow-wrap:anywhere}
+.pose .first .call,.pose .second .call{top:min(78%,var(--point))!important}
+.tourModes{max-width:none}
+@media(max-width:72rem){
+ .tourModes{display:grid;grid-template-columns:repeat(6,1fr);max-width:25rem}
+ .tourModes button{padding-inline:.3rem;grid-column:span 2}
+ .tourModes button:first-child,.tourModes button:nth-child(2){grid-column:span 3}
+}
+@media(max-width:49rem){
+ .tourModes{max-width:min(100%,25rem);margin-inline:auto}
+ .tourText{display:flex;flex-direction:column;align-items:center}
+ .tourText h2{margin:0}
+ .tourModes{width:100%}
+}
+@media(min-width:49.01rem){.tour{min-height:min(52vw,46rem);grid-template-rows:auto auto}.tourText{align-self:end}}
+@media(max-width:22rem){.ab button{padding:.38rem .78rem;height:39px}.pose .tourPlay{width:39px;height:39px}}
+</style></head>
 <body id="top">
 <a class="skip" href="#main">Pozelle</a>
 <main class="site"><div class="mast">
@@ -48,21 +219,38 @@ dialog{position:fixed;inset:0;padding:0;margin:auto;max-height:92dvh;width:min(9
 <button class="pill dark plus" data-open="membership"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3c.8 7 1.9 8.2 8 9-6.1.8-7.2 2-8 9-.8-7-1.9-8.2-8-9 6.1-.8 7.2-2 8-9Z"/><path d="M19 1v6m-3-3h6m-2 12v4m-2-2h4"/></svg>Pozelle Plus</button>
 <button class="toggle" id="toggle" aria-expanded="false" aria-controls="links" aria-label="Ana menü" data-aria="nav"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
 </header>
-<div id="main" class="hero wrap">
-<div class="lead">
-<h1><span data-i="head1">Tek fotoğraf,</span> <em data-i="head2">yüzlerce poz.</em></h1>
-<p data-i="copy">Beğendiğin pozu kendi fotoğrafında dene. Pozelle ile çekimden önce duruşunu bul, çekimden sonra yapay zekâyla pozunu değiştir.</p>
-<div class="actions"><a class="pill rose" href="#pozlar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span data-i="explore">Pozları keşfet</span></a>
-<button class="watch" data-open="demo"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8a1 1 0 0 0-1.5.9v10.6a1 1 0 0 0 1.5.9l9.2-5.4a1 1 0 0 0 0-1.7Z" fill="currentColor" stroke="none"/></svg></b><span data-i="how">Nasıl çalışır?</span></button></div>
-</div>
-<button class="album" data-open="demo" aria-label="Önce ve sonra fotoğraflarını karşılaştır" data-aria="compare">
-<span class="polaroid initial"><img width="960" height="1440" fetchpriority="high" data-alt="alt1" src="pozelle-1.webp" alt="Gün batımında sahilde gözlerini kapatan bir kadın"><span class="signature" data-i="before">Önce</span></span>
-<span class="polaroid final"><img width="1000" height="1333" fetchpriority="high" data-alt="alt2" src="pozelle-2.webp" alt="Aynı karede elini güneşe siper eden kadın"><span class="signature"><span data-i="after">Sonra</span><svg viewBox="0 0 56 41" class="heart" aria-hidden="true"><path d="M26 37C11 24 2 14 6 7c4-6 13-1 20 11C31 7 43-3 49 4c7 8-7 22-24 33"/></svg></span></span>
-<svg class="swish" viewBox="0 0 161 80" aria-hidden="true"><path d="M5 61C38 1 109 1 109 34c0 26-42 23-37-5 3-23 58-13 79 33m-23-9 25 12-1-25"/></svg>
-<svg class="rays" viewBox="0 0 60 66" aria-hidden="true"><path d="M8 29C9 18 11 10 13 4M23 40 46 16M34 56l20-6"/></svg>
-</button>
-</div>
-</div>
+
+ <div class="curtain" aria-hidden="true"></div><div class="splash" aria-hidden="true">Pozelle</div>
+ <button class="skipFilm" hidden data-tour="skip">Atla</button>
+ <div id="main" class="hero wrap">
+  <div class="wtStars" aria-hidden="true"><i style="left:0%;top:0%;animation-delay:-0s"></i><i style="left:47%;top:31%;animation-delay:-0.27s"></i><i style="left:94%;top:62%;animation-delay:-0.54s"></i><i style="left:41%;top:93%;animation-delay:-0.81s"></i><i style="left:88%;top:24%;animation-delay:-1.08s"></i><i style="left:35%;top:55%;animation-delay:-1.35s"></i><i style="left:82%;top:86%;animation-delay:-1.62s"></i><i style="left:29%;top:17%;animation-delay:-1.8900000000000001s"></i><i style="left:76%;top:48%;animation-delay:-2.16s"></i><i style="left:23%;top:79%;animation-delay:-2.43s"></i><i style="left:70%;top:10%;animation-delay:-2.7s"></i><i style="left:17%;top:41%;animation-delay:-2.97s"></i><i style="left:64%;top:72%;animation-delay:-3.24s"></i><i style="left:11%;top:3%;animation-delay:-3.5100000000000002s"></i><i style="left:58%;top:34%;animation-delay:-3.7800000000000002s"></i><i style="left:5%;top:65%;animation-delay:-4.050000000000001s"></i><i style="left:52%;top:96%;animation-delay:-4.32s"></i><i style="left:99%;top:27%;animation-delay:-4.59s"></i><i style="left:46%;top:58%;animation-delay:-4.86s"></i><i style="left:93%;top:89%;animation-delay:-5.130000000000001s"></i><i style="left:40%;top:20%;animation-delay:-5.4s"></i><i style="left:87%;top:51%;animation-delay:-5.67s"></i><i style="left:34%;top:82%;animation-delay:-5.94s"></i><i style="left:81%;top:13%;animation-delay:-6.210000000000001s"></i><i style="left:28%;top:44%;animation-delay:-6.48s"></i><i style="left:75%;top:75%;animation-delay:-6.75s"></i><i style="left:22%;top:6%;animation-delay:-7.0200000000000005s"></i><i style="left:69%;top:37%;animation-delay:-7.290000000000001s"></i><i style="left:16%;top:68%;animation-delay:-7.5600000000000005s"></i><i style="left:63%;top:99%;animation-delay:-7.83s"></i><i style="left:10%;top:30%;animation-delay:-8.100000000000001s"></i><i style="left:57%;top:61%;animation-delay:-8.370000000000001s"></i><i style="left:4%;top:92%;animation-delay:-8.64s"></i><i style="left:51%;top:23%;animation-delay:-8.91s"></i><i style="left:98%;top:54%;animation-delay:-9.18s"></i></div>
+  <div class="filmScene">
+   <div class="wtFilm" role="img" data-description="hero"><i></i><i></i><u></u><span class="wtFinder"></span><b></b></div>
+   <button class="again" data-label="again"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.2 8.2 0 1 1 .8 6M4 4v6h6"/></svg></button>
+  </div>
+  <div class="lead">
+   <h1><span data-tour="line1">İyi görünmek</span> <em data-tour="line2">tesadüf değil.</em></h1>
+   <p data-i="copy"></p>
+   <div class="actions"><a class="pill rose" href="#kesfet" data-tour="start">Başlayalım</a><button class="watch" data-open="demo"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8a1 1 0 0 0-1.5.9v10.6a1 1 0 0 0 1.5.9l9.2-5.4a1 1 0 0 0 0-1.7Z" fill="currentColor" stroke="none"/></svg></b><span data-i="how">Nasıl çalışır?</span></button></div>
+  </div>
+ </div>
+ </div>
+ <section id="kesfet" class="tour wrap" aria-labelledby="tourHead">
+  <div class="tourText">
+   <div class="tourModes" role="group" data-description="mode"><button data-tour="pose" aria-pressed="true"></button><button data-tour="scene" aria-pressed="false"></button><button data-tour="live" aria-pressed="false"></button><button data-tour="style" aria-pressed="false"></button><button data-tour="light" aria-pressed="false"></button></div>
+   <h2 id="tourHead"><span></span> <em></em></h2>
+   <p id="tourCopy"></p>
+  </div>
+  <div class="tourMedia">
+   <div class="screen">
+    <div class="exposures" role="img"></div>
+    <div class="ab"><button data-i="before" aria-pressed="true">Önce</button><button data-i="after" aria-pressed="false">Sonra</button></div>
+    <button class="tourPlay"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12" stroke-width="3"/><path d="M7 5l12 7-12 7Z" fill="currentColor"/></svg></button>
+   </div>
+   <div class="thumbnails" role="group" data-description="pick"></div>
+  </div>
+  <div class="tourAction"><a class="pill dark" href="#pozlar" data-i="explore">Pozları keşfet</a></div>
+ </section>
 <section id="studyo" class="film" aria-labelledby="stitle">
 <div class="filmhead wrap"><h2 id="stitle" data-i="studioTitle">Işığı sen seç.</h2><p data-i="studioIntro">Bir filtre seç ve kendi fotoğrafında dene.</p></div>
 <div class="filmframe"><div class="strip"><button class="frame" data-fx="5" aria-haspopup="dialog"><img loading="lazy" width="504" height="756" src="pozelle-3.jpg" alt=""><span class="chip"><span>G7X</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></span></button>
@@ -546,8 +734,8 @@ tabs.forEach((t,i)=>t.onclick=()=>showPose(i));
 const swipe=$('#wipe');
 function reveal(){swipe.parentElement.style.setProperty('--reveal',swipe.value+'%');swipe.setAttribute('aria-valuetext',words.before+' '+swipe.value+'% · '+words.after+' '+(100-Number(swipe.value))+'%')}
 swipe.oninput=reveal;
-$('#demoBefore').src=$('.initial img').src;
-$('#demoAfter').src=$('.final img').src;
+$('#demoBefore').src="pozelle-1.webp";
+$('#demoAfter').src="pozelle-2.webp";
 all('[data-open]').forEach(b=>b.onclick=()=>{
  let el=document.getElementById(b.dataset.open);
  if(el===demo){swipe.value='48';reveal()}
@@ -632,6 +820,159 @@ $('#guideSave').onclick=async()=>{
  finally{setTimeout(()=>{label.textContent=words.download;btn.disabled=false},1500)}
 };
 translate();
+;(()=>{
+const notes=[
+  [[[52,30,'Kollar vücuda yapışık'],[63,52,'Eller tutunuyor']],[[39,14,'Eller saçlarda'],[60,20,'Dirsek yukarıda']]],
+  [[[37,59,'Eller ne yapacağını bilmiyor'],[56,77,'Kararsız duruş']],[[65,52,'Eller ceket ceplerinde'],[52,83,'Bacaklar rahatça çapraz']]],
+  [[[44,21,'Baş yana eğik'],[59,31,'Omuzlar kalkık'],[53,59,'Eller kenetli']],[[55,20,'Çene yukarı, bakış yana'],[39,32,'Omuzlar rahat'],[58,47,'El belde']]],
+  [[[60,25,'Kameraya tam karşıdan'],[52,51,'Eller iç içe']],[[54,29,'Arkası dönük, geriye bakış'],[62,51,'El elbisede']]]
+ ];
+const scenesLive=[
+  {faces:[[53,15]],size:22},
+  {faces:[[32,21],[66,24]],size:21},
+  {faces:[[40,29],[58,14]],size:18},
+  {faces:[[27,24],[44,26],[60,27],[75,16]],size:14}
+ ];
+ const liveDuration=4050;
+  // Outlines in the four 400-unit source squares. Keep the original photograph
+ // behind the moving guide, including the gaps between arms and torsos.
+ const outlines=[
+  'M117 400 Q120 352 160 289 L164 272 L160 190 L155 168 Q47 203 51 167 Q57 145 141 91 Q149 83 164 92 L206 103 L204 94 C163 63 166 13 200 10 C232 4 245 43 241 78 L247 116 Q251 135 288 140 Q310 142 329 168 Q406 232 384 243 Q367 264 290 292 L282 319 Q300 369 300 400 Z M117 144 Q144 121 179 130 Q204 135 205 111 Q173 111 151 103 Z M279 289 L356 232 Q306 182 291 191 Q279 195 272 220 L256 270 L270 295 Z',
+  'M63 400 Q43 333 107 282 L111 251 Q57 171 104 135 L102 108 C52 75 72 22 112 34 C146 41 175 124 140 114 L142 137 Q190 122 182 188 L192 217 L203 185 Q196 126 245 135 L246 116 C222 108 249 32 281 36 C325 36 326 82 286 107 L284 133 Q324 191 276 265 Q277 280 298 293 Q345 330 336 400 Z',
+  'M58 400 Q57 301 90 207 Q98 174 130 177 Q149 172 145 138 C105 115 118 69 151 73 Q179 75 192 123 L190 132 L228 112 L219 86 C178 48 189 9 215 7 Q251 0 260 66 L270 86 Q293 111 347 116 Q365 115 395 248 Q392 285 353 361 L342 365 L344 400 Z M84 376 Q92 291 116 251 L129 281 Q104 294 119 334 Q97 345 84 376 M340 286 L348 247 L332 225 Z',
+  'M48 400 L38 358 Q15 351 26 311 Q21 213 53 143 Q64 124 86 136 Q99 136 96 114 C62 96 81 59 107 70 Q143 103 122 114 L119 145 L142 154 Q144 129 169 138 L168 124 C134 102 145 71 172 77 Q198 82 193 116 L196 151 L213 161 L226 152 L222 121 C208 105 235 60 258 83 Q280 103 249 126 L247 144 L266 148 Q266 134 289 110 L278 87 C246 55 253 23 281 28 Q301 29 307 69 L316 85 Q355 95 374 98 Q412 130 400 231 L389 272 L400 400 L309 400 L299 344 L283 342 L249 400 L218 400 L218 366 L208 400 L144 400 L129 335 L105 400 Z M46 276 L63 244 L61 209 L50 231 Z M126 287 L151 249 L142 216 L133 215 Q118 238 126 287'
+ ];
+ const guideMask=k=>'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><path fill-rule="evenodd" d="'+outlines[k]+'"/></svg>')+'")';
+const tr={
+ line1:'İyi görünmek',line2:'tesadüf değil.',skip:'Atla',again:'Açılışı yeniden oynat',hero:'Siyah elbiseli model ve aynı pozu gösteren pembe manken',start:'Başlayalım',
+ pose:'Önce / Sonra',scene:'Mekân',live:'Canlı poz',style:'Stil',light:'Işık',mode:'Uygulama örnekleri',pick:'Örnek seç',pause:'Duraklat',play:'Oynat',change:'Fotoğraf ve poz mankeni arasında geçiş yap',
+ title:[['Tek fotoğraf,','yüzlerce poz.'],['Bu taburede','nasıl otursam?'],['Kadrajda','yerini bul.'],['Yeni saçını','önce dene.'],['Aynı kare,','farklı ışık.']],
+ desc:['Aynı yer, aynı an. Elini saçına götür, omuzlarını gevşet ya da bakışını yana çevir. Küçük bir hareketin fotoğrafı nasıl değiştirdiğini gör.','Pozelle uygulamasında kameranı bulunduğun yere çevir. Tabureyi bulduğunda poz mankeni sana nasıl oturabileceğini göstersin.','Tek başına ya da arkadaşlarınla çekim yaparken ekrandaki mankenleri takip et. Omuzlarını, ellerini ve bakışını onlara göre ayarla.','Bakır tonları, küt kesim veya kırmızı ruj. Aynı portrede yedi görünümü karşılaştır.','Flaşın, altın saatin ve sahil ışığının fotoğraftaki etkisini izle. Kendi fotoğrafında denemek için Stüdyo’yu aç.'],
+ names:[['Gece sahilde','Sokakta','Gün batımında','Havuz başında'],['Deniz manzaralı terasta tabureye oturan poz mankeni'],['Tek başına','Arkadaşlarla','Çift olarak','Grup'],['Orijinal','Bakır','Plaj dalgaları','Küt kesim','Bal köpüğü','Klasik kırmızı','Yuvarlak metal'],['G7X','Golden Hour','Beach Glow']],
+ scan:'Ortam taranıyor…',stool:'Tabure',match:'Buraya uygun'
+}
+const en={
+ line1:'Looking good',line2:'is no accident.',skip:'Skip',again:'Replay opening',hero:'A model in a black dress and a pink mannequin showing the same pose',start:'Get started',
+ pose:'Before / After',scene:'Scene',live:'Live pose',style:'Style',light:'Light',mode:'App previews',pick:'Choose a shot',pause:'Pause',play:'Play',change:'Switch between photo and pose guide',
+ title:[['One photo,','endless poses.'],['How do I sit','on this stool?'],['Find your place','in the frame.'],['Try a new','look.'],['One photo,','different light.']],
+ desc:['Same place, same moment. See how moving a hand, relaxing a shoulder or shifting your gaze changes the shot.','Point your camera at the scene in Pozelle. When the app spots a stool, the pose guide shows you a way to sit.','Shooting solo or with friends? Follow the guides on screen to position your shoulders and hands and direct your gaze.','Copper hair, a bob or red lipstick? Compare seven looks on the same portrait.','See how flash, golden hour and beach light change each shot. Open the studio to try a filter on your own photo.'],
+ names:[['Beach at night','Street style','Sunset','By the pool'],['A pose guide sitting on a stool by the sea'],['Solo','Friends','Couple','Group'],['Original','Copper','Beach waves','Bob','Honey blonde','Classic red','Round metal frames'],['G7X','Golden Hour','Beach Glow']],
+ scan:'Scanning the scene…',stool:'Stool',match:'A good fit'
+}
+const hints=[
+ [['Arms tucked in','Hands gripping'],['Hand in hair','Elbow lifted']],
+ [['Hands hanging','Uneven stance'],['Hands in pockets','Legs loosely crossed']],
+ [['Head tilted','Shoulders raised','Hands clasped'],['Chin up, look away','Relaxed shoulders','Hand on hip']],
+ [['Facing forward','Hands folded'],['Look back','Hand on the dress']]
+]
+const motion=matchMedia('(prefers-reduced-motion: reduce)'), mast=$('.mast'),logo=$('.mast .brand'),skip=$('.skipFilm'),again=$('.again')
+let stopTimer,hideTimer
+function finish(){
+ clearTimeout(stopTimer);clearTimeout(hideTimer)
+ mast.classList.remove('playing'); skip.hidden=true
+}
+function start(){
+ finish()
+ if(motion.matches)return
+ const rect=logo.getBoundingClientRect()
+ mast.style.setProperty('--dx',(innerWidth/2-rect.left-rect.width/2)+'px')
+ mast.style.setProperty('--dy',(innerHeight/2-rect.top-rect.height/2)+'px')
+ mast.classList.add('playing')
+ mast.style.setProperty('--zoom',getComputedStyle($('.splash')).fontSize.replace('px','')/parseFloat(getComputedStyle(logo).fontSize))
+ skip.hidden=false
+ hideTimer=setTimeout(()=>skip.hidden=true,1950)
+ stopTimer=setTimeout(finish,7390)
+}
+again.onclick=()=>{window.scrollTo({top:0,behavior:'instant'});start()}
+skip.onclick=finish
+mast.addEventListener('click',e=>{if(!skip.hidden&&!again.contains(e.target)){e.preventDefault();e.stopPropagation();finish()}},true)
+document.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Tab')finish()})
+mast.addEventListener('pointerdown',e=>{if(!again.contains(e.target)&&e.target.closest('a,button')&&skip.hidden)finish()})
+window.addEventListener('scroll',()=>{if(scrollY>30&&mast.classList.contains('playing'))finish()},{passive:true})
+const box=$('.screen'),pictures=$('.exposures'),tabs=all('.tourModes button'),ab=all('.ab button'),rail=$('.thumbnails'),play=$('.tourPlay')
+let langPack,mode=0,idx=0,after=false,paused=motion.matches,inView=false,clock,guide=false
+const tile=(name,x,y,columns=2)=>'--image:url('+name+'.webp);--x:'+x+'%;--y:'+y+'%;background-size:'+(columns*100+1)+'% 201%'
+const poseTile=(i,j)=>tile(i<2?'compareA22':'compareB22',j*100,i%2*100)
+const shotTile=i=>mode===3?'background:url(portrait24'+i+'.webp) center/cover':tile('studio22',i*100/3,mode===4?100:0,4)
+function callout([x,y,t],j,k){
+ const left=(idx===1&&k===1&&j===1)||x<50
+ const label=lang==='tr'?t:hints[idx][k][j]
+ return '<span class="call '+(left?'left':'')+'" style="left:'+x+'%;--point:'+y+'%;--i:'+j+';--max:'+Math.min(36,(left?x:100-x)-8)+'cqw"><b>'+(k?'✓ ':'')+label+'</b></span>'
+}
+function exposure(){
+ const {scan,stool,match}=langPack
+ const finder='<span class="wtFinder"></span>'
+ if(mode===0)return [0,1].map(k=>'<div class="'+(k?'second':'first')+'"><span class="tile" style="'+poseTile(idx,k)+'"></span>'+notes[idx][k].map((row,j)=>callout(row,j,k)).join('')+'</div>').join('')+'<i class="sweep"></i>'
+ if(mode===1)return '<div class="chair"><div class="seated"></div>'+finder+'<span class="scan">'+scan+'</span><b class="stool">'+stool+'</b><i></i><strong class="match">'+match+'</strong></div>'
+ if(mode>=3)return '<div class="sample"><span class="tile" style="'+shotTile(idx)+'"></span><b>'+langPack.names[mode][idx]+'</b></div>'
+ const {faces,size}=scenesLive[idx]
+ const mask=guideMask(idx)
+ return '<div class="shot"><span class="tile" style="'+shotTile(idx)+'"></span><span class="targets">'+faces.map(([x,y])=>'<i style="left:'+x+'%;top:'+y+'%;width:'+size+'%"></i>').join('')+'</span><div class="cut" style=\'mask-image:'+mask+';--shift:'+ [41,35,33,26][idx]+'%\'><span class="tile" style="'+tile('live23',idx%2*100,Math.floor(idx/2)*100)+'"></span></div></div>'+finder
+}
+function label(){
+ pictures.classList.toggle('after',after)
+ ab.forEach((el,j)=>el.setAttribute('aria-pressed',String(j===+after)))
+ const info=mode===0?' · '+(after?words.after:words.before)+' · '+Array.from(pictures.querySelectorAll((after?'.second':'.first')+' b'),el=>el.textContent).join(', '):''
+ pictures.setAttribute('aria-label',langPack.names[mode][idx]+info)
+ play.classList.toggle('paused',paused)
+ play.setAttribute('aria-label',motion.matches&&mode===2?langPack.change:paused?langPack.play:langPack.pause)
+ play.hidden=mode===1||(motion.matches&&mode!==2)
+ box.classList.toggle('guideOn',guide)
+}
+function schedule(){
+ clearTimeout(clock)
+ if(paused||!inView||document.hidden||mode===1)return
+ clock=setTimeout(()=>{
+  if(mode===0&&!after){after=true;label();schedule()}
+  else{idx=(idx+1)%langPack.names[mode].length;after=false;render()}
+ },mode===0?(after?4600:3250):mode===3?2320:mode===4?6800:liveDuration)
+}
+function render(){
+ const t=langPack
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(mode===i)))
+ text('#tourHead span',t.title[mode][0]);text('#tourHead em',t.title[mode][1]);text('#tourCopy',t.desc[mode])
+ box.className='screen '+['pose','scene','live','style','light'][mode]+(motion.matches?' static':'')
+ $('.ab').hidden=mode!==0
+ rail.hidden=mode===1
+ if(rail.dataset.mode!==String(mode)){
+  rail.dataset.mode=mode
+  rail.innerHTML=mode===1?'':t.names[mode].map((name,i)=>'<button><span aria-hidden="true" style="'+(mode===0?poseTile(i,1):shotTile(i))+'"></span></button>').join('')
+ }
+ Array.from(rail.children).forEach((b,i)=>{
+  b.setAttribute('aria-pressed',String(i===idx));b.setAttribute('aria-label',t.names[mode][i])
+  b.onclick=()=>{idx=i;after=false;guide=false;render()}
+ })
+ pictures.innerHTML=exposure()
+ if(paused&&mode>=2&&!motion.matches)pictures.getAnimations({subtree:true}).forEach(a=>{a.currentTime=mode===2?1650:3000;a.pause()})
+ const action=$('.tourAction a');action.href=mode>=3?'#studyo':'#pozlar';action.textContent=mode>=3?words.studio:words.explore
+ label();schedule()
+}
+function localize(){
+ langPack=lang==='tr'?tr:en
+ all('[data-tour]').forEach(el=>el.textContent=langPack[el.dataset.tour])
+ all('[data-description],[data-label]').forEach(el=>el.setAttribute('aria-label',langPack[el.dataset.description||el.dataset.label]))
+ render()
+}
+tabs.forEach((b,i)=>b.onclick=()=>{mode=i;idx=0;after=false;guide=false;paused=motion.matches;render()})
+ab.forEach((b,i)=>b.onclick=()=>{paused=true;after=!!i;label();schedule()})
+play.onclick=()=>{
+ if(motion.matches){guide=!guide;label();return}
+ paused=!paused
+ if(mode>=2)pictures.getAnimations({subtree:true}).forEach(a=>paused?a.pause():a.play())
+ label();schedule()
+}
+motion.addEventListener('change',()=>{finish();paused=motion.matches;render()})
+$('#lang').addEventListener('click',localize)
+localize()
+new IntersectionObserver(([entry])=>{
+ inView=entry.isIntersecting
+ if(inView&&mode!==0&&!paused)render()
+ else schedule()
+},{threshold:.18}).observe(box)
+document.addEventListener('visibilitychange',schedule)
+if(!location.hash&&scrollY<30)start()
+
+})();
 </script>
 </body></html>
 
