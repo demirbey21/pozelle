@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://gvzhghuxbgyeztjwirrj.supabase.co/functions/v1/pozelle-store-status; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src https://gvzhghuxbgyeztjwirrj.supabase.co/functions/v1/pozelle-store-status; base-uri 'none'; form-action 'none'">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff4f8%22%20rx%3D%2216%22%2F%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2219%22%20rx%3D%228.1%22%20ry%3D%2214%22%20fill%3D%22%23cb4779%22%20transform%3D%22rotate(-19%2032%2032)%22%2F%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2219%22%20rx%3D%228.1%22%20ry%3D%2214%22%20fill%3D%22%23ac447b%22%20transform%3D%22rotate(41%2032%2032)%22%2F%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2219%22%20rx%3D%228.1%22%20ry%3D%2214%22%20fill%3D%22%23eb76a0%22%20transform%3D%22rotate(101%2032%2032)%22%2F%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2219%22%20rx%3D%228.1%22%20ry%3D%2214%22%20fill%3D%22%23cb4779%22%20transform%3D%22rotate(161%2032%2032)%22%2F%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2219%22%20rx%3D%228.1%22%20ry%3D%2214%22%20fill%3D%22%23ac447b%22%20transform%3D%22rotate(221%2032%2032)%22%2F%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2219%22%20rx%3D%228.1%22%20ry%3D%2214%22%20fill%3D%22%23eb76a0%22%20transform%3D%22rotate(281%2032%2032)%22%2F%3E%3C%2Fsvg%3E">
 <title>Pozelle — Poz rehberi ve yapay zekâ fotoğraf stüdyosu</title>
 <style>
@@ -252,7 +252,7 @@ dialog{position:fixed;inset:0;padding:0;margin:auto;max-height:92dvh;width:min(9
  #membership .storeLink{min-width:8.7rem}
 }
 @media(max-width:22rem){.storeLink{gap:.22rem}.storeLink svg{width:1.24rem;height:1.24rem}.storeLink b{font-size:.84rem}}
-</style></head>
+</style><link rel="stylesheet" href="languages.css"><script src="languages.js"></script></head>
 <body id="top">
 <a class="skip" href="#main">Pozelle</a>
 <main class="site"><div class="mast">
@@ -264,7 +264,7 @@ dialog{position:fixed;inset:0;padding:0;margin:auto;max-height:92dvh;width:min(9
 <a href="#studyo" data-i="studio">Stüdyo</a>
 <a href="#journal">Journal</a><a href="support.html" id="navHelp">Destek</a>
 </nav>
-<div class="tools"><button class="lang" id="lang" data-aria="lang" aria-label="Switch to English"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.4" ry="9.6"/><path d="M3 9h18M3 15h18"/></svg><span>TR</span></button>
+<div class="tools"><label class="languagePicker"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.4" ry="9.6"/><path d="M3 9h18M3 15h18"/></svg><span></span><select id="lang" aria-label="Language"></select></label>
 <button class="pill dark plus" data-open="membership"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3c.8 7 1.9 8.2 8 9-6.1.8-7.2 2-8 9-.8-7-1.9-8.2-8-9 6.1-.8 7.2-2 8-9Z"/><path d="M19 1v6m-3-3h6m-2 12v4m-2-2h4"/></svg>Pozelle Plus</button>
 <button class="toggle" id="toggle" aria-expanded="false" aria-controls="links" aria-label="Ana menü" data-aria="nav"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
 </header>
@@ -327,7 +327,7 @@ dialog{position:fixed;inset:0;padding:0;margin:auto;max-height:92dvh;width:min(9
 <section class="wrap fresh" id="journal"><div class="daily"><div><small class="over" id="dayLabel"></small><p id="dayPrompt" aria-live="polite"></p></div><button type="button" class="roundNext" id="nextIdea">↻</button></div><div data-variant="tr"><div class="jHead"><div><small class="over">Çekim notları</small><h2>Pozelle <em>Journal</em></h2></div><a class="txtLink" href="journal.html">Tüm yazılar ↗</a></div><div class="stories"><a class="story" href="kafe.html"><div><img loading="lazy" src="pozelle-4.jpg" alt=""></div><small>01 &nbsp; / &nbsp; KAFE <i>↗</i></small><strong>Kafede ellerimi nereye koyayım?</strong></a><a class="story" href="aksam.html"><div><img loading="lazy" src="pozelle-7.jpg" alt=""></div><small>02 &nbsp; / &nbsp; GÜN BATIMI <i>↗</i></small><strong>Güneş batarken yüzü aydınlık tutmak</strong></a><a class="story" href="sokak.html"><div><img loading="lazy" src="pozelle-3.jpg" alt=""></div><small>03 &nbsp; / &nbsp; SOKAK <i>↗</i></small><strong>Yürürken doğal görünen üç kare</strong></a><a class="story" href="ayna.html"><div><img loading="lazy" src="pozelle-9.webp" alt=""></div><small>04 &nbsp; / &nbsp; AYNA <i>↗</i></small><strong>Ayna fotoğrafında kadrajı temizle</strong></a></div></div><div data-variant="en" hidden><div class="jHead"><div><small class="over">Field notes</small><h2>Pozelle <em>Journal</em></h2></div><a class="txtLink" href="en-journal.html">All stories ↗</a></div><div class="stories"><a class="story" href="en-kafe.html"><div><img loading="lazy" src="pozelle-4.jpg" alt=""></div><small>01 &nbsp; / &nbsp; CAFÉ <i>↗</i></small><strong>What do I do with my hands at a café?</strong></a><a class="story" href="en-aksam.html"><div><img loading="lazy" src="pozelle-7.jpg" alt=""></div><small>02 &nbsp; / &nbsp; SUNSET <i>↗</i></small><strong>Keeping faces bright at sunset</strong></a><a class="story" href="en-sokak.html"><div><img loading="lazy" src="pozelle-3.jpg" alt=""></div><small>03 &nbsp; / &nbsp; STREET <i>↗</i></small><strong>Three natural frames in motion</strong></a><a class="story" href="en-ayna.html"><div><img loading="lazy" src="pozelle-9.webp" alt=""></div><small>04 &nbsp; / &nbsp; MIRROR <i>↗</i></small><strong>A cleaner mirror photo</strong></a></div></div></section><section id="sss" class="faq" aria-labelledby="qtitle">
 <div class="wrap qa"><div><h2 id="qtitle" data-i="faqTitle">Merak ettiklerin</h2><p data-i="faqIntro">Poz seçimi, fotoğrafların ve Plus hakkında.</p>
 <button class="pluslink" data-open="membership"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3c.8 7 1.9 8.2 8 9-6.1.8-7.2 2-8 9-.8-7-1.9-8.2-8-9 6.1-.8 7.2-2 8-9Z"/><path d="M19 1v6m-3-3h6m-2 12v4m-2-2h4"/></svg> Pozelle Plus</button></div>
-<div class="questions"><details><summary><span>Pozelle’yi nereden indirebilirim?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Pozelle şu an sınırlı bir grupla test ediliyor. Herkese açık bir indirme bağlantısı henüz yok. Bu sayfadaki poz rehberlerini ve Stüdyo filtrelerini hemen deneyebilirsin.</p></details>
+<div class="questions"><details><summary><span>Pozelle’yi nereden indirebilirim?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Ana sayfada App Store veya Google Play düğmesine dokun. Pozelle henüz yayımlanmadıysa bir bilgilendirme görürsün. Bu sayfadaki poz rehberlerini ve Stüdyo filtrelerini hemen deneyebilirsin.</p></details>
 <details><summary><span>Fotoğraf çekerken nasıl yardım ediyor?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Poz rehberinden bir duruş seç. Uygulamada kamerayı açtığında ekrandaki kılavuzla hizalanıp fotoğrafını çekebilirsin. Beğendiğin pozları çekim listene de ekleyebilirsin.</p></details>
 <details><summary><span>Daha önce çektiğim fotoğrafı kullanabilir miyim?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Evet. RePose’da galerinden bir fotoğraf açıp hazır bir duruş seçebilir ya da örnek bir kare ekleyebilirsin. En iyi başlangıç için iki fotoğrafta da benzer bir kadraj kullan. Örneğin tam boy çekim için tam boy bir referans seç.</p></details>
 <details><summary><span>Ücretsiz neler deneyebilirim?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Uygulamada kamera ve poz rehberleri ücretsiz. Her Apple hesabıyla bir ücretsiz yapay zekâ işlemi başlatabilirsin. Sunucu isteğini kabul ettiğinde hakkın kullanılır. Bu işlem abonelik başlatmaz. Buradaki filtreleri denerken kredi harcamazsın.</p></details>
@@ -380,6 +380,8 @@ dialog{position:fixed;inset:0;padding:0;margin:auto;max-height:92dvh;width:min(9
 
 <noscript><p>Stüdyo ve poz rehberini kullanmak için JavaScript’i etkinleştir.</p></noscript>
 <script>
+PZ.run(()=>{
+
 'use strict';
 const copy={
  "tr": {
@@ -459,7 +461,7 @@ const copy={
   "questions": [
    [
     "Pozelle’yi nereden indirebilirim?",
-    "Pozelle şu an sınırlı bir grupla test ediliyor. Herkese açık bir indirme bağlantısı henüz yok. Bu sayfadaki poz rehberlerini ve Stüdyo filtrelerini hemen deneyebilirsin."
+    "Ana sayfada App Store veya Google Play düğmesine dokun. Pozelle henüz yayımlanmadıysa bir bilgilendirme görürsün. Bu sayfadaki poz rehberlerini ve Stüdyo filtrelerini hemen deneyebilirsin."
    ],
    [
     "Fotoğraf çekerken nasıl yardım ediyor?",
@@ -556,7 +558,7 @@ const copy={
   "questions": [
    [
     "Where can I download Pozelle?",
-    "Pozelle is currently in limited testing. There’s no public download link yet. You can try the guides and Studio filters on this page now."
+    "Tap the App Store or Google Play button on the home page. If Pozelle is not available yet, you will see a notice. You can try the guides and Studio filters on this page now."
    ],
    [
     "Can it help while I’m taking a photo?",
@@ -728,7 +730,8 @@ function rgbContext(c){return c.getContext('2d',{alpha:false,colorSpace:'srgb',w
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
 const menu=$('#links'), toggle=$('#toggle'), demo=$('#demo'), editor=$('#edit'), select=$('#looks'), preview=$('#preview'), strength=$('#strength'), file=$('#file');
 const frames=all('.frame'),models=all('.model img'),tabs=all('.tabs button');
-let lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'tr',words=copy[lang],active=0,filter=5,current=0,source=null,cache=null,paintId=0,request=0;
+if(PZ.extra()){PZ.map(copy.en);poses.forEach(p=>PZ.map(p.en))}
+let lang=PZ.code==='tr'?'tr':'en',words=copy[lang],active=0,filter=5,current=0,source=null,cache=null,paintId=0,request=0;
 function text(selector,str){$(selector).textContent=str}
 function showPose(i){
  active=i;
@@ -754,19 +757,19 @@ function refreshPortal(){
  const en=lang==='en',now=new Date(),today=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000)
  all('[data-variant]').forEach(d=>d.hidden=d.dataset.variant!==lang)
  const helpLink=$('#navHelp')
- helpLink.textContent=en?'Support':'Destek'
- helpLink.href=en?'en-support.html':'support.html'
- text('#dayLabel',(offsetP%prompts.length?(en?'Another idea':'Bir fikir daha'):(en?'Today’s shot':'Günün çekimi'))+'  /  '+now.toLocaleDateString(en?'en-GB':'tr-TR',{day:'numeric',month:'long'}))
- text('#dayPrompt',prompts[(today+offsetP)%prompts.length][+en])
- $('#nextIdea').setAttribute('aria-label',en?'Next idea':'Başka bir fikir göster')
+ helpLink.textContent=en?PZ.t('Support'):'Destek'
+ helpLink.href=en?'en-support.html'+(PZ.extra()?'?lang='+PZ.code:''):'support.html'
+ text('#dayLabel',(offsetP%prompts.length?(en?PZ.t('Another idea'):'Bir fikir daha'):(en?PZ.t('Today’s shot'):'Günün çekimi'))+'  /  '+now.toLocaleDateString(PZ.code==='en'?'en-GB':PZ.code,{day:'numeric',month:'long'}))
+ text('#dayPrompt',PZ.t(prompts[(today+offsetP)%prompts.length][+en]))
+ $('#nextIdea').setAttribute('aria-label',en?PZ.t('Next idea'):'Başka bir fikir göster')
  $('#nextIdea').onclick=()=>{offsetP++;refreshPortal()}
- document.querySelector('link[rel=canonical]').href='https://demirbey21.github.io/pozelle/index.html'+(en?'?lang=en':'')
+ document.querySelector('link[rel=canonical]').href='https://demirbey21.github.io/pozelle/index.html'+(en?'?lang='+PZ.code:'')
 }
 
 function translate(){
  refreshPortal();
- words=copy[lang];document.documentElement.lang=lang;document.title=words.title;
- $('meta[name="description"]').content=words.copy; text('#lang span',lang.toUpperCase());
+ words=copy[lang];document.documentElement.lang=PZ.code;document.title=words.title;
+ $('meta[name="description"]').content=words.copy;
  all('[data-i]').forEach(el=>el.textContent=words[el.dataset.i]);
  all('[data-alt]').forEach(el=>el.alt=words[el.dataset.alt]);
  all('[data-aria]').forEach(el=>el.setAttribute('aria-label',words[el.dataset.aria]));
@@ -779,7 +782,7 @@ function setMenu(open){menu.classList.toggle('open',open);toggle.setAttribute('a
 toggle.onclick=()=>setMenu(!menu.classList.contains('open'));
 document.addEventListener('click',e=>{if(!toggle.contains(e.target))setMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);toggle.focus()}});
-$('#lang').onclick=()=>{lang=lang==='tr'?'en':'tr';translate();try{const u=new URL(location.href);if(lang==='tr')u.searchParams.delete('lang');else u.searchParams.set('lang','en');history.replaceState(null,'',u.href)}catch{}};
+
 tabs.forEach((t,i)=>t.onclick=()=>showPose(i));
 const swipe=$('#wipe');
 function reveal(){swipe.parentElement.style.setProperty('--reveal',swipe.value+'%');swipe.setAttribute('aria-valuetext',words.before+' '+swipe.value+'% · '+words.after+' '+(100-Number(swipe.value))+'%')}
@@ -853,8 +856,8 @@ $('#guideSave').onclick=async()=>{
   const ctx=c.getContext('2d'),bg=ctx.createLinearGradient(0,0,0,c.height);bg.addColorStop(0,'#ffe5ed');bg.addColorStop(.55,'#fff8fb');bg.addColorStop(1,'#fffdfd');ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1620);
   function write(s,x,y,font,color='#271923',align='left'){ctx.fillStyle=color;ctx.font=font;ctx.textAlign=align;ctx.fillText(s,x,y,940)}
   function paragraph(s,x,y,width,size){
-   ctx.font=size+'px Arial';ctx.textAlign='left';ctx.fillStyle='#473241';let line='';
-   for(const w of s.split(' ')){const next=(line+' '+w).trim();if(ctx.measureText(next).width>width&&line){ctx.fillText(line,x,y);line=w;y+=size*1.35}else line=next}
+   ctx.font=size+'px Arial';ctx.direction=PZ.code==='ar'?'rtl':'ltr';ctx.textAlign=PZ.code==='ar'?'right':'left';if(PZ.code==='ar')x+=width;ctx.fillStyle='#473241';let line='';
+   for(const {segment:w} of new Intl.Segmenter(PZ.code,{granularity:'word'}).segment(s)){const next=(line+w).trimStart();if(ctx.measureText(next).width>width&&line){ctx.fillText(line,x,y,width);line=w.trimStart();y+=size*1.35}else line=next}
    ctx.fillText(line,x,y);return y+size*1.35
   }
   write('Pozelle',68,94,'bold 54px Arial');write(pose[0],1010,94,'38px Arial','#a62657','right');
@@ -862,9 +865,9 @@ $('#guideSave').onclick=async()=>{
   const scale=Math.min(750/img.naturalWidth,480/img.naturalHeight),w=img.naturalWidth*scale,h=img.naturalHeight*scale;
   ctx.drawImage(img,(1080-w)/2,275+(480-h)/2,w,h);
   let y=856;
-  for(let j=0;j<3;j++){write(String(j+1),70,y,'bold 38px Arial','#b63062');y=paragraph(pose[j+2],143,y,860,37)+30}
-  ctx.fillStyle='#edd5df';ctx.fillRect(70,1282,940,2);write(copy[locale].tip,70,1365,'bold 40px Arial','#b63062');paragraph(pose[5],70,1435,933,37);
-  save(c,'Pozelle-'+poses[selected].n+'-'+locale+'.png','image/png');
+  for(let j=0;j<3;j++){write(String(j+1),70,y,'bold 38px Arial','#b63062');y=paragraph(pose[j+2],143,y,860,32)+22}
+  ctx.fillStyle='#edd5df';ctx.fillRect(70,1282,940,2);write(copy[locale].tip,70,1365,'bold 40px Arial','#b63062');paragraph(pose[5],70,1435,933,32);
+  save(c,'Pozelle-'+poses[selected].n+'-'+PZ.code+'.png','image/png');
   label.textContent=words.saved;
  }catch{label.textContent=words.error}
  finally{setTimeout(()=>{label.textContent=words.download;btn.disabled=false},1500)}
@@ -915,6 +918,7 @@ const hints=[
  [['Head tilted','Shoulders raised','Hands clasped'],['Chin up, look away','Relaxed shoulders','Hand on hip']],
  [['Facing forward','Hands folded'],['Look back','Hand on the dress']]
 ]
+if(PZ.extra()){PZ.map(en);PZ.map(hints)}
 const motion=matchMedia('(prefers-reduced-motion: reduce)'), mast=$('.mast'),logo=$('.mast .brand'),skip=$('.skipFilm'),again=$('.again')
 let stopTimer,hideTimer
 function finish(){
@@ -937,7 +941,7 @@ again.onclick=()=>{window.scrollTo({top:0,behavior:'instant'});start()}
 skip.onclick=finish
 mast.addEventListener('click',e=>{if(!skip.hidden&&!again.contains(e.target)){e.preventDefault();e.stopPropagation();finish()}},true)
 document.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Tab')finish()})
-mast.addEventListener('pointerdown',e=>{if(!again.contains(e.target)&&e.target.closest('a,button')&&skip.hidden)finish()})
+mast.addEventListener('pointerdown',e=>{if(!again.contains(e.target)&&e.target.closest('a,button,select')&&skip.hidden)finish()})
 window.addEventListener('scroll',()=>{if(scrollY>30&&mast.classList.contains('playing'))finish()},{passive:true})
 const box=$('.screen'),pictures=$('.exposures'),tabs=all('.tourModes button'),ab=all('.ab button'),rail=$('.thumbnails'),play=$('.tourPlay')
 let langPack,mode=0,idx=0,after=false,paused=motion.matches,inView=false,clock,guide=false
@@ -1012,7 +1016,7 @@ play.onclick=()=>{
  label();schedule()
 }
 motion.addEventListener('change',()=>{finish();paused=motion.matches;render()})
-$('#lang').addEventListener('click',localize)
+
 localize()
 new IntersectionObserver(([entry])=>{
  inView=entry.isIntersecting
@@ -1042,7 +1046,7 @@ for(const link of all('.storeLink'))link.addEventListener('click',async event=>{
  const controller=new AbortController(),note=group.querySelector('.storeStatus')
  activeStoreCheck={controller,note,link}
  link.setAttribute('aria-busy','true')
- note.textContent=english?'Checking availability…':'Mağaza kontrol ediliyor…'
+ note.textContent=english?PZ.t('Checking availability…'):'Mağaza kontrol ediliyor…'
  const timer=setTimeout(()=>controller.abort(),7500)
  try{
   const url=new URL(storeStatusConfig.endpoint)
@@ -1057,7 +1061,7 @@ for(const link of all('.storeLink'))link.addEventListener('click',async event=>{
    note.textContent=''
    window.location.assign(link.href)
   }else if(data.status==='pending'){
-   note.textContent=english?'Pozelle isn’t available on the US '+name+' yet.':
+   note.textContent=english?PZ.t('Pozelle isn’t available on the US '+name+' yet.'):
     'Pozelle henüz Türkiye’de '+(platform==='ios'?'App Store’da':'Google Play’de')+' yayında değil.'
   }else throw Error('unconfirmed')
  }catch{
@@ -1065,8 +1069,8 @@ for(const link of all('.storeLink'))link.addEventListener('click',async event=>{
   const direct=document.createElement('a')
   direct.href=link.href
   direct.rel='noopener noreferrer'
-  direct.textContent=english?'Open '+name:platform==='ios'?'App Store’u aç':'Google Play’i aç'
-  note.replaceChildren(english?'Couldn’t check availability. ':'Mağaza durumu doğrulanamadı. ',direct)
+  direct.textContent=english?PZ.t('Open '+name):platform==='ios'?'App Store’u aç':'Google Play’i aç'
+  note.replaceChildren(english?PZ.t('Couldn’t check availability.')+' ':'Mağaza durumu doğrulanamadı. ',direct)
  }finally{
   clearTimeout(timer)
   if(controller===activeStoreCheck?.controller)link.removeAttribute('aria-busy')
@@ -1078,6 +1082,8 @@ all('[data-open]').forEach(el=>el.addEventListener('click',cancelStoreCheck))
 window.addEventListener('pagehide',cancelStoreCheck)
 
 })();
+
+});
 </script>
 </body></html>
 

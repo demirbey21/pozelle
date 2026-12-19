@@ -1,0 +1,75 @@
+html.translating body{visibility:hidden}
+.languagePicker{display:inline-flex;gap:.36rem;align-items:center;justify-content:center;flex:none;position:relative;min-height:44px;min-width:46px;font-size:.875rem;font-weight:600;cursor:pointer;direction:ltr}
+.languagePicker select{position:absolute;inset:0;width:100%;height:100%;color:transparent;background:transparent;border:0;appearance:none;cursor:pointer;font-size:1rem}
+.languagePicker select option{color:#29151a;background:#fff}
+.languagePicker:focus-within{outline:2px solid currentColor;outline-offset:3px;border-radius:.8rem}
+.languagePicker .ic{width:1.25rem;height:1.25rem}
+.reader .languagePicker{border:1px solid #ddc7d1;border-radius:1.6rem;padding-inline:.85rem}
+.languagePicker:after{content:"";width:.38rem;height:.38rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-.12rem) rotate(45deg)}
+.translationNotice{margin-top:1rem;font-size:.91rem;line-height:1.55;color:#574250}
+.translationNotice a{color:#95214a;text-decoration:underline;text-underline-offset:3px;margin-inline-start:.45rem}
+html:not(:lang(en),:lang(tr)) :is(.tourText,.article,.stamp,.endGrid,.jHead,.info,.panel,.pose,.tabs,.intro,.faq,.answer,.pHero,.pEntry,.mast,.editActions,.filmhead,.stories,.daily,.pNav){overflow-wrap:anywhere}
+html:not(:lang(en),:lang(tr)) :is(.pNav nav,.mast .actions,.tabs,.editActions,.tail,.stamp,.tourModes){flex-wrap:wrap}
+html:not(:lang(en),:lang(tr)) .pNav nav{justify-content:center}
+html:not(:lang(en),:lang(tr)) .pNav nav>*{white-space:normal}
+html:not(:lang(en),:lang(tr)) .mast .lead h1 :is(em,span){white-space:normal;line-height:1.12;text-wrap:balance}
+html:not(:lang(en),:lang(tr)) .tourText h2{line-height:1.15;font-size:clamp(2rem,4.2vw,4.25rem)}
+html:not(:lang(en),:lang(tr)) .mast .lead h1{font-size:min(5.6vw,5.2rem)}
+html:not(:lang(en),:lang(tr)) .mast .lead{width:95%;min-width:0}
+html:not(:lang(en),:lang(tr)) .mast .lead p{font-size:clamp(1rem,1.25vw,1.15rem)}
+html:not(:lang(en),:lang(tr)) .tabs button{height:auto;min-height:2.75rem;white-space:normal;padding-block:.48rem}
+html:not(:lang(en),:lang(tr)) .chip{white-space:normal;max-width:95%;font-size:.88rem;line-height:1.15;overflow-wrap:anywhere}
+html:not(:lang(en),:lang(tr)) .storeLink{min-width:0;white-space:normal}
+html:not(:lang(en),:lang(tr)) .storeLink b{white-space:nowrap}
+html:not(:lang(en),:lang(tr)) .storeLink span span{font-size:.78rem}
+html:not(:lang(en),:lang(tr)) .storeLink>span{min-width:0}
+html:not(:lang(en),:lang(tr)) .storeLinks{align-items:stretch}
+html:not(:lang(en),:lang(tr)) .storeLinks a{padding:.55rem .42rem}
+html:not(:lang(en),:lang(tr)) .ab button{max-width:30cqw;font-size:.78rem;line-height:1.12;padding:.38rem .5rem}
+html:not(:lang(en),:lang(tr)) .call b{font-size:.95em;line-height:1.25}
+html:not(:lang(en),:lang(tr)) .tourModes button{min-width:0;line-height:1.25}
+html:not(:lang(en),:lang(tr)) :is(.pill,.blackBtn,.watch){height:auto;white-space:normal;padding-block:.75rem}
+html:not(:lang(en),:lang(tr)) .watch b{flex:none}
+html:not(:lang(en),:lang(tr)) .lead .watch{padding-block:.3rem}
+html:not(:lang(en),:lang(tr)) .filmhead{align-items:center;gap:1.5rem}
+html:not(:lang(en),:lang(tr)) .navwrap nav{gap:1.25rem;margin-inline:1rem}
+html:not(:lang(en),:lang(tr)) .navwrap nav>*{white-space:normal;text-align:center;max-width:11rem;line-height:1.2}
+html:not(:lang(en),:lang(tr)) :is(.article>*,.pGrid>*,.endGrid>*,.storeGroup,.intro,.tutorial,.qa>*,.tourText,.daily>div,.panel,.editActions>*){min-width:0}
+html:is(:lang(ar),:lang(hi),:lang(th),:lang(ja),:lang(ko),:lang(zh)) :is(h1,h2,h3,p,b,span,em,.pill,.tabs button,nav,.summary,summary,.jHead,.over){letter-spacing:normal!important}
+html:is(:lang(ar),:lang(hi),:lang(th)) :is(h1,h2,h3,h1 span,h1 em,summary,.tourModes button,.storeLink span span,.call b){line-height:1.45!important}
+html[dir=rtl] :is(.split,.wtFilm,.screen,.thumbnails,.storeLink,.level,.filmScene,.lang,.model){direction:ltr}
+html[dir=rtl] :is(.call b,.tourText,.chair,.sample,.ab button){direction:rtl}
+html[dir=rtl] :is(.answer summary,.questions summary,.questions p,.tutorial,.intro,.camera,.panel,.info,.guide,.pHero,.endGrid,.article,.story,.pEntry,.daily){text-align:right}
+html[dir=rtl] .guide ol{padding-right:1.4rem;padding-left:0}
+html[dir=rtl] .daily .roundNext{right:auto;left:1rem}
+html[dir=rtl] .article aside{border-left:0}
+html[dir=rtl] .dialog .x,html[dir=rtl] dialog .x{left:.85rem;right:auto}
+html[dir=rtl] .toggle{margin-right:0;margin-left:-.55rem}
+@media(max-width:62rem){
+ html:not(:lang(en),:lang(tr)) .navwrap nav{gap:0;margin:0}
+ html:not(:lang(en),:lang(tr)) .navwrap nav>*{text-align:start;max-width:none}
+ html:not(:lang(en),:lang(tr)) .navwrap nav.open{max-height:72svh;overflow-y:auto}
+ html:not(:lang(en),:lang(tr)) .tabs{display:grid;grid-template-columns:1fr 1fr}
+}
+@media(max-width:49rem){
+ html:not(:lang(en),:lang(tr)) .mast .lead{width:100%}
+ html:not(:lang(en),:lang(tr)) .mast .lead h1{font-size:clamp(2rem,min(10.2vw,5.8svh),4.2rem)}
+ html:not(:lang(en),:lang(tr)) .mast .actions{gap:.5rem 1rem}
+ html:not(:lang(en),:lang(tr)) .mast .actions :is(.rose,.watch){font-size:.915rem}
+ html:not(:lang(en),:lang(tr)) .filmhead{align-items:start;gap:.5rem}
+ html:not(:lang(en),:lang(tr)) .tourModes button{font-size:.845rem}
+ html:not(:lang(en),:lang(tr)) .pNav nav{gap:.3rem 1rem}
+ html:not(:lang(en),:lang(tr)) .pNav nav>*{padding:.4rem 0}
+ .navwrap .languagePicker .ic{display:none}
+ .tools .languagePicker{min-width:2rem;gap:.32rem}
+}
+@media(max-width:24rem){
+ .navwrap .tools{gap:.45rem}
+ .tools .languagePicker{font-size:.79rem}
+ .mast .brand{font-size:1.5rem}
+ html:not(:lang(en),:lang(tr)) .storeLinks a{gap:.27rem}
+ html:not(:lang(en),:lang(tr)) .storeLinks b{font-size:.89rem}
+}
+@media print{.languagePicker{display:none}}
+
+html[dir=rtl] .playing .skipFilm{right:auto;left:3%}
