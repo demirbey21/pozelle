@@ -252,7 +252,7 @@ dialog{position:fixed;inset:0;padding:0;margin:auto;max-height:92dvh;width:min(9
  #membership .storeLink{min-width:8.7rem}
 }
 @media(max-width:22rem){.storeLink{gap:.22rem}.storeLink svg{width:1.24rem;height:1.24rem}.storeLink b{font-size:.84rem}}
-</style><link rel="stylesheet" href="languages.css"><script src="languages.js"></script></head>
+</style><link rel="stylesheet" href="languages.css"><script src="languages.js?v=auto1"></script></head>
 <body id="top">
 <a class="skip" href="#main">Pozelle</a>
 <main class="site"><div class="mast">
@@ -758,7 +758,7 @@ function refreshPortal(){
  all('[data-variant]').forEach(d=>d.hidden=d.dataset.variant!==lang)
  const helpLink=$('#navHelp')
  helpLink.textContent=en?PZ.t('Support'):'Destek'
- helpLink.href=en?'en-support.html'+(PZ.extra()?'?lang='+PZ.code:''):'support.html'
+ helpLink.href=en?'en-support.html'+(PZ.extra()?'?lang='+PZ.code:''):'support.html?lang=tr'
  text('#dayLabel',(offsetP%prompts.length?(en?PZ.t('Another idea'):'Bir fikir daha'):(en?PZ.t('Today’s shot'):'Günün çekimi'))+'  /  '+now.toLocaleDateString(PZ.code==='en'?'en-GB':PZ.code,{day:'numeric',month:'long'}))
  text('#dayPrompt',PZ.t(prompts[(today+offsetP)%prompts.length][+en]))
  $('#nextIdea').setAttribute('aria-label',en?PZ.t('Next idea'):'Başka bir fikir göster')
@@ -1042,35 +1042,41 @@ for(const link of all('.storeLink'))link.addEventListener('click',async event=>{
  if(activeStoreCheck?.link===link&&link.hasAttribute('aria-busy'))return
  cancelStoreCheck()
  const group=link.closest('.storeGroup'),platform=link.dataset.platform,english=group.dataset.variant==='en'
- const region=english?'US':'TR',name=platform==='ios'?'App Store':'Google Play'
+ const hint=PZ.storeHint(),name=platform==='ios'?'App Store':'Google Play'
  const controller=new AbortController(),note=group.querySelector('.storeStatus')
  activeStoreCheck={controller,note,link}
  link.setAttribute('aria-busy','true')
  note.textContent=english?PZ.t('Checking availability…'):'Mağaza kontrol ediliyor…'
- const timer=setTimeout(()=>controller.abort(),7500)
- try{
-  const url=new URL(storeStatusConfig.endpoint)
-  url.searchParams.set('platform',platform)
-  url.searchParams.set('region',region)
-  const response=await fetch(url,{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal,headers:{apikey:storeStatusConfig.publicKey}})
-  if(!response.ok)throw Error('status')
-  const data=await response.json()
-  if(controller!==activeStoreCheck?.controller)return
-  if(data.platform!==platform||data.region!==region)throw Error('mismatch')
-  if(data.status==='live'){
-   note.textContent=''
-   window.location.assign(link.href)
-  }else if(data.status==='pending'){
-   note.textContent=english?PZ.t('Pozelle isn’t available on the US '+name+' yet.'):
-    'Pozelle henüz Türkiye’de '+(platform==='ios'?'App Store’da':'Google Play’de')+' yayında değil.'
-  }else throw Error('unconfirmed')
- }catch{
-  if(controller!==activeStoreCheck?.controller)return
+ function showLink(message){
   const direct=document.createElement('a')
   direct.href=link.href
   direct.rel='noopener noreferrer'
   direct.textContent=english?PZ.t('Open '+name):platform==='ios'?'App Store’u aç':'Google Play’i aç'
-  note.replaceChildren(english?PZ.t('Couldn’t check availability.')+' ':'Mağaza durumu doğrulanamadı. ',direct)
+  note.replaceChildren(message+' ',direct)
+ }
+ const timer=setTimeout(()=>controller.abort(),7500)
+ try{
+  const url=new URL(storeStatusConfig.endpoint)
+  url.searchParams.set('platform',platform)
+  url.searchParams.set('region','auto')
+  if(hint)url.searchParams.set('hint',hint)
+  const response=await fetch(url,{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal,headers:{apikey:storeStatusConfig.publicKey}})
+  if(!response.ok)throw Error('status')
+  const data=await response.json()
+  if(controller!==activeStoreCheck?.controller)return
+  if(data.platform!==platform||!/^[A-Z]{2}$/.test(data.region))throw Error('mismatch')
+  if(data.status==='live'){
+   note.textContent=''
+   window.location.assign(link.href)
+  }else if(data.status==='pending'){
+   let country=data.region
+   try{country=new Intl.DisplayNames([PZ.code],{type:'region'}).of(data.region)||country}catch{}
+   const message=english?PZ.t('Pozelle isn’t available on '+name+' yet.'):'Pozelle henüz '+(platform==='ios'?'App Store’da':'Google Play’de')+' yayında değil.'
+   showLink(country+' · '+message)
+  }else throw Error('unconfirmed')
+ }catch{
+  if(controller!==activeStoreCheck?.controller)return
+  showLink(english?PZ.t('Couldn’t check availability.'):'Mağaza durumu doğrulanamadı.')
  }finally{
   clearTimeout(timer)
   if(controller===activeStoreCheck?.controller)link.removeAttribute('aria-busy')
