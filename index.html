@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://gvzhghuxbgyeztjwirrj.supabase.co/functions/v1/pozelle-store-status; base-uri 'none'; form-action 'none'">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff4f8%22%20rx%3D%2216%22%2F%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2219%22%20rx%3D%228.1%22%20ry%3D%2214%22%20fill%3D%22%23cb4779%22%20transform%3D%22rotate(-19%2032%2032)%22%2F%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2219%22%20rx%3D%228.1%22%20ry%3D%2214%22%20fill%3D%22%23ac447b%22%20transform%3D%22rotate(41%2032%2032)%22%2F%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2219%22%20rx%3D%228.1%22%20ry%3D%2214%22%20fill%3D%22%23eb76a0%22%20transform%3D%22rotate(101%2032%2032)%22%2F%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2219%22%20rx%3D%228.1%22%20ry%3D%2214%22%20fill%3D%22%23cb4779%22%20transform%3D%22rotate(161%2032%2032)%22%2F%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2219%22%20rx%3D%228.1%22%20ry%3D%2214%22%20fill%3D%22%23ac447b%22%20transform%3D%22rotate(221%2032%2032)%22%2F%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2219%22%20rx%3D%228.1%22%20ry%3D%2214%22%20fill%3D%22%23eb76a0%22%20transform%3D%22rotate(281%2032%2032)%22%2F%3E%3C%2Fsvg%3E">
 <title>Pozelle — Poz rehberi ve yapay zekâ fotoğraf stüdyosu</title>
 <style>
@@ -235,6 +235,23 @@ dialog{position:fixed;inset:0;padding:0;margin:auto;max-height:92dvh;width:min(9
  #membership .storeLink{min-width:8.5rem}
 }
 @media(max-width:22rem){.storeLink svg{width:1.4rem;height:1.4rem}.storeLink b{font-size:1rem}.storeLinks{gap:.4rem}.mast .actions .rose{padding:0 1.1rem}}
+.storeLink{width:11.75rem}
+.storeLink b{font-size:1.08rem}
+.storeGroup[data-variant="tr"] .storeLink span span{font-size:.94rem;line-height:1.1;margin:.1rem 0 0}
+.storeLink[aria-busy="true"]{border-color:#f6b5bc}
+.storeStatus{font-size:.91rem;line-height:1.4;letter-spacing:0;color:inherit;max-width:28rem;text-wrap:pretty}
+.storeStatus:not(:empty){margin-top:.85rem}
+.storeStatus a{text-decoration:underline;text-underline-offset:.16em}
+#membership .storeLink{gap:.35rem;max-width:12rem}
+#membership .storeLinks{flex-wrap:wrap}
+#membership .storeLink{min-width:9.6rem}
+@media(max-width:28rem),(min-width:49.01rem) and (max-width:55rem){
+ .storeLink{width:calc(50% - .3rem);gap:.34rem}
+ .storeLink b{font-size:clamp(.86rem,3.9vw,1rem)}
+ .storeGroup[data-variant="tr"] .storeLink span span{font-size:.85rem}
+ #membership .storeLink{min-width:8.7rem}
+}
+@media(max-width:22rem){.storeLink{gap:.22rem}.storeLink svg{width:1.24rem;height:1.24rem}.storeLink b{font-size:.84rem}}
 </style></head>
 <body id="top">
 <a class="skip" href="#main">Pozelle</a>
@@ -263,7 +280,7 @@ dialog{position:fixed;inset:0;padding:0;margin:auto;max-height:92dvh;width:min(9
   <div class="lead">
    <h1><span data-tour="line1">İyi görünmek</span> <em data-tour="line2">tesadüf değil.</em></h1>
    <p data-i="copy"></p>
-   <div class="storeGroup" data-variant="tr" ><div class="storeLinks"><a class="storeLink ios" href="https://apps.apple.com/tr/iphone/search?term=Pozelle" aria-label="App Store’da Pozelle’yi ara" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.1 1.1c.1 1.3-.4 2.6-1.2 3.5-.9 1.1-2.1 1.8-3.5 1.7-.1-1.3.4-2.5 1.3-3.5.8-.9 2.2-1.6 3.4-1.7ZM20.9 8.6c-1.8 1-2.6 2.4-2.6 4.1 0 2.2 1.3 3.8 3.1 4.6-.4 1.2-1 2.3-1.7 3.3-1.1 1.6-2.1 2.8-3.7 2.8-1.4 0-2.1-.9-3.9-.9s-2.5.9-3.9.9c-1.5 0-2.6-1.4-3.7-3C2 16.8.7 11.3 3.7 8c1-1.1 2.5-1.8 4.1-1.8 1.7 0 3 1 4.1 1 1 0 2.8-1.2 4.6-1.1 1.9 0 3.4.8 4.4 2.5Z"/></svg><span><span>Pozelle’yi ara</span><b>App Store</b></span></a><a class="storeLink android" href="https://play.google.com/store/search?q=Pozelle&amp;c=apps&amp;hl=tr" aria-label="Google Play’de Pozelle’yi ara" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#41b8f6" d="M3 1.6 13.6 12 3 22.4Q2.5 22 2.5 21V3Q2.5 2 3 1.6"/><path fill="#35c77a" d="M3 1.6q.7-.6 1.9.1L17 8.6 13.6 12Z"/><path fill="#ffca35" d="m17 8.6 4.1 2.3q1.8 1.1 0 2.2L17 15.4 13.6 12Z"/><path fill="#ff5356" d="m3 22.4 10.6-10.4 3.4 3.4L4.9 22.3q-1.2.7-1.9.1"/></svg><span><span>Pozelle’yi ara</span><b>Google Play</b></span></a></div></div><div class="storeGroup" data-variant="en" hidden><div class="storeLinks"><a class="storeLink ios" href="https://apps.apple.com/iphone/search?term=Pozelle" aria-label="Search for Pozelle on App Store" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.1 1.1c.1 1.3-.4 2.6-1.2 3.5-.9 1.1-2.1 1.8-3.5 1.7-.1-1.3.4-2.5 1.3-3.5.8-.9 2.2-1.6 3.4-1.7ZM20.9 8.6c-1.8 1-2.6 2.4-2.6 4.1 0 2.2 1.3 3.8 3.1 4.6-.4 1.2-1 2.3-1.7 3.3-1.1 1.6-2.1 2.8-3.7 2.8-1.4 0-2.1-.9-3.9-.9s-2.5.9-3.9.9c-1.5 0-2.6-1.4-3.7-3C2 16.8.7 11.3 3.7 8c1-1.1 2.5-1.8 4.1-1.8 1.7 0 3 1 4.1 1 1 0 2.8-1.2 4.6-1.1 1.9 0 3.4.8 4.4 2.5Z"/></svg><span><span>Search for Pozelle</span><b>App Store</b></span></a><a class="storeLink android" href="https://play.google.com/store/search?q=Pozelle&amp;c=apps&amp;hl=en" aria-label="Search for Pozelle on Google Play" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#41b8f6" d="M3 1.6 13.6 12 3 22.4Q2.5 22 2.5 21V3Q2.5 2 3 1.6"/><path fill="#35c77a" d="M3 1.6q.7-.6 1.9.1L17 8.6 13.6 12Z"/><path fill="#ffca35" d="m17 8.6 4.1 2.3q1.8 1.1 0 2.2L17 15.4 13.6 12Z"/><path fill="#ff5356" d="m3 22.4 10.6-10.4 3.4 3.4L4.9 22.3q-1.2.7-1.9.1"/></svg><span><span>Search for Pozelle</span><b>Google Play</b></span></a></div></div>
+   <div class="storeGroup" data-variant="tr" ><div class="storeLinks"><a class="storeLink ios" data-platform="ios" href="https://apps.apple.com/app/id6847563394" aria-label="App Store’dan indir" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.1 1.1c.1 1.3-.4 2.6-1.2 3.5-.9 1.1-2.1 1.8-3.5 1.7-.1-1.3.4-2.5 1.3-3.5.8-.9 2.2-1.6 3.4-1.7ZM20.9 8.6c-1.8 1-2.6 2.4-2.6 4.1 0 2.2 1.3 3.8 3.1 4.6-.4 1.2-1 2.3-1.7 3.3-1.1 1.6-2.1 2.8-3.7 2.8-1.4 0-2.1-.9-3.9-.9s-2.5.9-3.9.9c-1.5 0-2.6-1.4-3.7-3C2 16.8.7 11.3 3.7 8c1-1.1 2.5-1.8 4.1-1.8 1.7 0 3 1 4.1 1 1 0 2.8-1.2 4.6-1.1 1.9 0 3.4.8 4.4 2.5Z"/></svg><span><b>App Store’dan</b> <span>indir</span></span></a><a class="storeLink android" data-platform="android" href="https://play.google.com/store/apps/details?id=studio.tiltie.mobile" aria-label="Google Play’den indir" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#41b8f6" d="M3 1.6 13.6 12 3 22.4Q2.5 22 2.5 21V3Q2.5 2 3 1.6"/><path fill="#35c77a" d="M3 1.6q.7-.6 1.9.1L17 8.6 13.6 12Z"/><path fill="#ffca35" d="m17 8.6 4.1 2.3q1.8 1.1 0 2.2L17 15.4 13.6 12Z"/><path fill="#ff5356" d="m3 22.4 10.6-10.4 3.4 3.4L4.9 22.3q-1.2.7-1.9.1"/></svg><span><b>Google Play’den</b> <span>indir</span></span></a></div><div class="storeStatus" role="status" aria-live="polite"></div></div><div class="storeGroup" data-variant="en" hidden><div class="storeLinks"><a class="storeLink ios" data-platform="ios" href="https://apps.apple.com/app/id6847563394" aria-label="Download on App Store" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.1 1.1c.1 1.3-.4 2.6-1.2 3.5-.9 1.1-2.1 1.8-3.5 1.7-.1-1.3.4-2.5 1.3-3.5.8-.9 2.2-1.6 3.4-1.7ZM20.9 8.6c-1.8 1-2.6 2.4-2.6 4.1 0 2.2 1.3 3.8 3.1 4.6-.4 1.2-1 2.3-1.7 3.3-1.1 1.6-2.1 2.8-3.7 2.8-1.4 0-2.1-.9-3.9-.9s-2.5.9-3.9.9c-1.5 0-2.6-1.4-3.7-3C2 16.8.7 11.3 3.7 8c1-1.1 2.5-1.8 4.1-1.8 1.7 0 3 1 4.1 1 1 0 2.8-1.2 4.6-1.1 1.9 0 3.4.8 4.4 2.5Z"/></svg><span><span>Download on</span> <b>App Store</b></span></a><a class="storeLink android" data-platform="android" href="https://play.google.com/store/apps/details?id=studio.tiltie.mobile" aria-label="Download on Google Play" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#41b8f6" d="M3 1.6 13.6 12 3 22.4Q2.5 22 2.5 21V3Q2.5 2 3 1.6"/><path fill="#35c77a" d="M3 1.6q.7-.6 1.9.1L17 8.6 13.6 12Z"/><path fill="#ffca35" d="m17 8.6 4.1 2.3q1.8 1.1 0 2.2L17 15.4 13.6 12Z"/><path fill="#ff5356" d="m3 22.4 10.6-10.4 3.4 3.4L4.9 22.3q-1.2.7-1.9.1"/></svg><span><span>Download on</span> <b>Google Play</b></span></a></div><div class="storeStatus" role="status" aria-live="polite"></div></div>
    <div class="actions"><a class="pill rose" href="#kesfet" data-tour="start">Başlayalım</a><button class="watch" data-open="demo"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8a1 1 0 0 0-1.5.9v10.6a1 1 0 0 0 1.5.9l9.2-5.4a1 1 0 0 0 0-1.7Z" fill="currentColor" stroke="none"/></svg></b><span data-i="how">Nasıl çalışır?</span></button></div>
   </div>
  </div>
@@ -357,7 +374,7 @@ dialog{position:fixed;inset:0;padding:0;margin:auto;max-height:92dvh;width:min(9
 <div class="kicker"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3c.8 7 1.9 8.2 8 9-6.1.8-7.2 2-8 9-.8-7-1.9-8.2-8-9 6.1-.8 7.2-2 8-9Z"/><path d="M19 1v6m-3-3h6m-2 12v4m-2-2h4"/></svg> Pozelle Plus</div>
 <h2 data-i="plusIntro" id="plusTitle"></h2><p data-i="credits">Haftalık krediler devretmez. Satın aldığın ek krediler sona ermez ve aktif Plus ile kullanılabilir. Haftalık, aylık veya yıllık aboneliğin iptal etmedikçe otomatik yenilenir. Yeni dönem için ücret alınmaması adına en az 24 saat önce Apple hesabından iptal et.</p>
 <dl><div><dt data-i="one">Hazır poz veya stil</dt><dd data-i="oneC">1 kredi</dd></div><div><dt data-i="two">Kendi referansınla poz aktarımı</dt><dd data-i="twoC">2 kredi</dd></div></dl>
-<strong data-i="starter">Poz rehberi ve kamera ücretsiz.</strong><small data-i="test">Pozelle şu anda test aşamasında. Üyelik seçenekleri uygulama içinde sunulur.</small><div class="storeGroup" data-variant="tr" ><div class="storeLinks"><a class="storeLink ios" href="https://apps.apple.com/tr/iphone/search?term=Pozelle" aria-label="App Store’da Pozelle’yi ara" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.1 1.1c.1 1.3-.4 2.6-1.2 3.5-.9 1.1-2.1 1.8-3.5 1.7-.1-1.3.4-2.5 1.3-3.5.8-.9 2.2-1.6 3.4-1.7ZM20.9 8.6c-1.8 1-2.6 2.4-2.6 4.1 0 2.2 1.3 3.8 3.1 4.6-.4 1.2-1 2.3-1.7 3.3-1.1 1.6-2.1 2.8-3.7 2.8-1.4 0-2.1-.9-3.9-.9s-2.5.9-3.9.9c-1.5 0-2.6-1.4-3.7-3C2 16.8.7 11.3 3.7 8c1-1.1 2.5-1.8 4.1-1.8 1.7 0 3 1 4.1 1 1 0 2.8-1.2 4.6-1.1 1.9 0 3.4.8 4.4 2.5Z"/></svg><span><span>Pozelle’yi ara</span><b>App Store</b></span></a><a class="storeLink android" href="https://play.google.com/store/search?q=Pozelle&amp;c=apps&amp;hl=tr" aria-label="Google Play’de Pozelle’yi ara" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#41b8f6" d="M3 1.6 13.6 12 3 22.4Q2.5 22 2.5 21V3Q2.5 2 3 1.6"/><path fill="#35c77a" d="M3 1.6q.7-.6 1.9.1L17 8.6 13.6 12Z"/><path fill="#ffca35" d="m17 8.6 4.1 2.3q1.8 1.1 0 2.2L17 15.4 13.6 12Z"/><path fill="#ff5356" d="m3 22.4 10.6-10.4 3.4 3.4L4.9 22.3q-1.2.7-1.9.1"/></svg><span><span>Pozelle’yi ara</span><b>Google Play</b></span></a></div></div><div class="storeGroup" data-variant="en" hidden><div class="storeLinks"><a class="storeLink ios" href="https://apps.apple.com/iphone/search?term=Pozelle" aria-label="Search for Pozelle on App Store" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.1 1.1c.1 1.3-.4 2.6-1.2 3.5-.9 1.1-2.1 1.8-3.5 1.7-.1-1.3.4-2.5 1.3-3.5.8-.9 2.2-1.6 3.4-1.7ZM20.9 8.6c-1.8 1-2.6 2.4-2.6 4.1 0 2.2 1.3 3.8 3.1 4.6-.4 1.2-1 2.3-1.7 3.3-1.1 1.6-2.1 2.8-3.7 2.8-1.4 0-2.1-.9-3.9-.9s-2.5.9-3.9.9c-1.5 0-2.6-1.4-3.7-3C2 16.8.7 11.3 3.7 8c1-1.1 2.5-1.8 4.1-1.8 1.7 0 3 1 4.1 1 1 0 2.8-1.2 4.6-1.1 1.9 0 3.4.8 4.4 2.5Z"/></svg><span><span>Search for Pozelle</span><b>App Store</b></span></a><a class="storeLink android" href="https://play.google.com/store/search?q=Pozelle&amp;c=apps&amp;hl=en" aria-label="Search for Pozelle on Google Play" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#41b8f6" d="M3 1.6 13.6 12 3 22.4Q2.5 22 2.5 21V3Q2.5 2 3 1.6"/><path fill="#35c77a" d="M3 1.6q.7-.6 1.9.1L17 8.6 13.6 12Z"/><path fill="#ffca35" d="m17 8.6 4.1 2.3q1.8 1.1 0 2.2L17 15.4 13.6 12Z"/><path fill="#ff5356" d="m3 22.4 10.6-10.4 3.4 3.4L4.9 22.3q-1.2.7-1.9.1"/></svg><span><span>Search for Pozelle</span><b>Google Play</b></span></a></div></div>
+<strong data-i="starter">Poz rehberi ve kamera ücretsiz.</strong><small data-i="test">Üyelik seçeneklerini uygulamada görebilirsin.</small><div class="storeGroup" data-variant="tr" ><div class="storeLinks"><a class="storeLink ios" data-platform="ios" href="https://apps.apple.com/app/id6847563394" aria-label="App Store’dan indir" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.1 1.1c.1 1.3-.4 2.6-1.2 3.5-.9 1.1-2.1 1.8-3.5 1.7-.1-1.3.4-2.5 1.3-3.5.8-.9 2.2-1.6 3.4-1.7ZM20.9 8.6c-1.8 1-2.6 2.4-2.6 4.1 0 2.2 1.3 3.8 3.1 4.6-.4 1.2-1 2.3-1.7 3.3-1.1 1.6-2.1 2.8-3.7 2.8-1.4 0-2.1-.9-3.9-.9s-2.5.9-3.9.9c-1.5 0-2.6-1.4-3.7-3C2 16.8.7 11.3 3.7 8c1-1.1 2.5-1.8 4.1-1.8 1.7 0 3 1 4.1 1 1 0 2.8-1.2 4.6-1.1 1.9 0 3.4.8 4.4 2.5Z"/></svg><span><b>App Store’dan</b> <span>indir</span></span></a><a class="storeLink android" data-platform="android" href="https://play.google.com/store/apps/details?id=studio.tiltie.mobile" aria-label="Google Play’den indir" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#41b8f6" d="M3 1.6 13.6 12 3 22.4Q2.5 22 2.5 21V3Q2.5 2 3 1.6"/><path fill="#35c77a" d="M3 1.6q.7-.6 1.9.1L17 8.6 13.6 12Z"/><path fill="#ffca35" d="m17 8.6 4.1 2.3q1.8 1.1 0 2.2L17 15.4 13.6 12Z"/><path fill="#ff5356" d="m3 22.4 10.6-10.4 3.4 3.4L4.9 22.3q-1.2.7-1.9.1"/></svg><span><b>Google Play’den</b> <span>indir</span></span></a></div><div class="storeStatus" role="status" aria-live="polite"></div></div><div class="storeGroup" data-variant="en" hidden><div class="storeLinks"><a class="storeLink ios" data-platform="ios" href="https://apps.apple.com/app/id6847563394" aria-label="Download on App Store" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.1 1.1c.1 1.3-.4 2.6-1.2 3.5-.9 1.1-2.1 1.8-3.5 1.7-.1-1.3.4-2.5 1.3-3.5.8-.9 2.2-1.6 3.4-1.7ZM20.9 8.6c-1.8 1-2.6 2.4-2.6 4.1 0 2.2 1.3 3.8 3.1 4.6-.4 1.2-1 2.3-1.7 3.3-1.1 1.6-2.1 2.8-3.7 2.8-1.4 0-2.1-.9-3.9-.9s-2.5.9-3.9.9c-1.5 0-2.6-1.4-3.7-3C2 16.8.7 11.3 3.7 8c1-1.1 2.5-1.8 4.1-1.8 1.7 0 3 1 4.1 1 1 0 2.8-1.2 4.6-1.1 1.9 0 3.4.8 4.4 2.5Z"/></svg><span><span>Download on</span> <b>App Store</b></span></a><a class="storeLink android" data-platform="android" href="https://play.google.com/store/apps/details?id=studio.tiltie.mobile" aria-label="Download on Google Play" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#41b8f6" d="M3 1.6 13.6 12 3 22.4Q2.5 22 2.5 21V3Q2.5 2 3 1.6"/><path fill="#35c77a" d="M3 1.6q.7-.6 1.9.1L17 8.6 13.6 12Z"/><path fill="#ffca35" d="m17 8.6 4.1 2.3q1.8 1.1 0 2.2L17 15.4 13.6 12Z"/><path fill="#ff5356" d="m3 22.4 10.6-10.4 3.4 3.4L4.9 22.3q-1.2.7-1.9.1"/></svg><span><span>Download on</span> <b>Google Play</b></span></a></div><div class="storeStatus" role="status" aria-live="polite"></div></div>
 <div data-variant="tr"><div class="plusInfo"><a class="" href="subscriptions.html">Krediler, iptal ve iade ↗</a><br><a class="" href="terms.html">Kullanıcı sözleşmesi</a> · <a class="" href="privacy.html">Gizlilik politikası</a></div></div><div data-variant="en" hidden><div class="plusInfo"><a class="" href="en-subscriptions.html">Credits, cancellation and refunds ↗</a><br><a class="" href="en-terms.html">Terms of use</a> · <a class="" href="en-privacy.html">Privacy policy</a></div></div><a href="#pozlar" data-close class="pill dark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span data-i="explore">Pozları keşfet</span></a>
 </div></dialog>
 
@@ -414,7 +431,7 @@ const copy={
   "two": "Kendi referansınla poz aktarımı",
   "oneC": "1 kredi",
   "twoC": "2 kredi",
-  "test": "Pozelle şu anda test aşamasında. Üyelik seçenekleri uygulama içinde sunulur.",
+  "test": "Üyelik seçeneklerini uygulamada görebilirsin.",
   "starter": "Poz rehberi ve kamera ücretsiz.",
   "faqTitle": "Merak ettiklerin",
   "faqIntro": "Poz seçimi, fotoğrafların ve Plus hakkında.",
@@ -422,7 +439,7 @@ const copy={
   "supportLink": "Destek ve içerik bildirimi",
   "policyLink": "Gizlilik ve KVKK aydınlatma metni",
   "privateBody": "Bu sayfada hesap açmadan örnekleri inceleyebilirsin. Stüdyo’da seçtiğin fotoğraf sunucuya gönderilmez. Örneğe döndüğünde veya Stüdyo’yu kapattığında seçim temizlenir. İndirdiğin dosyalar cihazında kalır. Siteyi açtığında barındırma hizmeti, sayfayı sunmak ve güvenliğini sağlamak için IP adresi ve istek bilgilerini işleyebilir. Yayıncı ve veri sorumlusu Diyar Demir. Destek ve içerik bildirimlerinde ilgili ekranı ve talebini belirt.",
-  "status": "Uygulama test aşamasında",
+  "status": "Pozelle mobil uygulaması",
   "filters": [
    "Orijinal",
    "Altın saat",
@@ -511,7 +528,7 @@ const copy={
   "two": "Pose from your own reference",
   "oneC": "1 credit",
   "twoC": "2 credits",
-  "test": "Pozelle is in testing. Membership options are available in the app.",
+  "test": "You can view membership options in the app.",
   "starter": "The camera and pose guides are free.",
   "faqTitle": "Common questions",
   "faqIntro": "About poses, your photos and Plus.",
@@ -519,7 +536,7 @@ const copy={
   "supportLink": "Support and content reports",
   "policyLink": "Privacy and data protection notice",
   "privateBody": "Browse samples without an account. Photos you choose in Studio stay in your browser. Returning to the sample or closing Studio clears your selection. Downloaded files stay on your device. Our hosting provider may process IP addresses and request details to serve and secure the site. Publisher and controller Diyar Demir. Include the screen name and request when reporting an issue.",
-  "status": "App in testing",
+  "status": "Pozelle mobile app",
   "filters": [
    "Original",
    "Golden hour",
@@ -1004,6 +1021,61 @@ new IntersectionObserver(([entry])=>{
 },{threshold:.18}).observe(box)
 document.addEventListener('visibilitychange',schedule)
 if(!location.hash&&scrollY<30)start()
+
+const storeStatusConfig={"endpoint":"https://gvzhghuxbgyeztjwirrj.supabase.co/functions/v1/pozelle-store-status","publicKey":"sb_publishable_L6TWQk6HYZNs_Kt37t4fcA_l2ezIEHI"};
+// The two hrefs stay fixed. Only release state is read from the availability service.
+let activeStoreCheck
+function cancelStoreCheck(){
+ if(!activeStoreCheck)return
+ activeStoreCheck.controller.abort()
+ activeStoreCheck.link.removeAttribute('aria-busy')
+ activeStoreCheck.note.replaceChildren()
+ activeStoreCheck=null
+}
+for(const link of all('.storeLink'))link.addEventListener('click',async event=>{
+ if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+ event.preventDefault()
+ if(activeStoreCheck?.link===link&&link.hasAttribute('aria-busy'))return
+ cancelStoreCheck()
+ const group=link.closest('.storeGroup'),platform=link.dataset.platform,english=group.dataset.variant==='en'
+ const region=english?'US':'TR',name=platform==='ios'?'App Store':'Google Play'
+ const controller=new AbortController(),note=group.querySelector('.storeStatus')
+ activeStoreCheck={controller,note,link}
+ link.setAttribute('aria-busy','true')
+ note.textContent=english?'Checking availability…':'Mağaza kontrol ediliyor…'
+ const timer=setTimeout(()=>controller.abort(),7500)
+ try{
+  const url=new URL(storeStatusConfig.endpoint)
+  url.searchParams.set('platform',platform)
+  url.searchParams.set('region',region)
+  const response=await fetch(url,{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal,headers:{apikey:storeStatusConfig.publicKey}})
+  if(!response.ok)throw Error('status')
+  const data=await response.json()
+  if(controller!==activeStoreCheck?.controller)return
+  if(data.platform!==platform||data.region!==region)throw Error('mismatch')
+  if(data.status==='live'){
+   note.textContent=''
+   window.location.assign(link.href)
+  }else if(data.status==='pending'){
+   note.textContent=english?'Pozelle isn’t available on the US '+name+' yet.':
+    'Pozelle henüz Türkiye’de '+(platform==='ios'?'App Store’da':'Google Play’de')+' yayında değil.'
+  }else throw Error('unconfirmed')
+ }catch{
+  if(controller!==activeStoreCheck?.controller)return
+  const direct=document.createElement('a')
+  direct.href=link.href
+  direct.rel='noopener noreferrer'
+  direct.textContent=english?'Open '+name:platform==='ios'?'App Store’u aç':'Google Play’i aç'
+  note.replaceChildren(english?'Couldn’t check availability. ':'Mağaza durumu doğrulanamadı. ',direct)
+ }finally{
+  clearTimeout(timer)
+  if(controller===activeStoreCheck?.controller)link.removeAttribute('aria-busy')
+ }
+})
+$('#lang').addEventListener('click',cancelStoreCheck)
+$('dialog#membership').addEventListener('close',cancelStoreCheck)
+all('[data-open]').forEach(el=>el.addEventListener('click',cancelStoreCheck))
+window.addEventListener('pagehide',cancelStoreCheck)
 
 })();
 </script>
