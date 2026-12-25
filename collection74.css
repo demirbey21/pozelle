@@ -1,0 +1,68 @@
+.catalogLinks{display:flex;flex-wrap:wrap;align-items:center;margin-top:1rem;color:#ffcad1;gap:.15rem .8rem}
+.catalogLinks button{font-size:1rem;line-height:1.4;min-height:2.6rem;font-weight:580;color:inherit}
+.catalogLinks button:hover{text-decoration:underline;text-underline-offset:.35rem}
+.catalogLinks i{height:.24rem;width:.24rem;background:currentColor;opacity:.65;border-radius:50%}
+.playing .catalogLinks{animation:wtUp .43s 2.27s both}
+.mast .catalogLinks+.storeGroup{margin-top:.75rem}
+#poseGroups{font-size:.94rem;font-weight:600;color:#8a2d4e;margin-top:1rem}
+.tourAction{display:flex;gap:.75rem;flex-wrap:wrap}
+#openCollection{background:#722431;color:white}
+.framing,#categories{display:flex;gap:.45rem;flex-wrap:wrap}
+.framing{margin:1rem 0}
+.framing button,#categories button{font-size:.9375rem;padding:.62rem 1rem;background:#f6ebef;color:#582535;border-radius:2rem;min-height:2.65rem;font-weight:560}
+.framing [aria-pressed=true],#categories [aria-pressed=true]{color:white;background:#722431}
+#demo.standing .split{background:#25171d}
+#demo.standing .split img{object-fit:contain;object-position:center;background:#25171d}
+#demo .split,#effectSplit{direction:ltr}
+#demo .info{padding-block:3rem 2rem}
+#demo .info h2{margin-bottom:.75rem}
+#demo .info strong{margin-top:.8rem}
+#demo .info>a{margin-top:1rem}
+.book74{padding:0 2rem 2rem;width:min(93vw,48rem)}
+.book74 header{position:sticky;top:0;z-index:2;background:#fffdfd;padding:1.55rem 3rem 1.15rem 0}
+.book74 h2{font-size:clamp(1.6rem,3vw,2.25rem);font-weight:600;letter-spacing:-.045em;line-height:1.2}
+.book74 p{font-size:1rem;line-height:1.5;color:var(--muted);margin-bottom:1.2rem}
+#styleGrid{display:grid;padding:0;list-style:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.5rem 0 0}
+#styleGrid li{font-size:1rem;font-weight:560;overflow-wrap:anywhere}
+.tile74{width:100%;aspect-ratio:1;border-radius:1rem;margin-bottom:.45rem;background-repeat:no-repeat;background-color:#f5ebef}
+#effects74{width:min(94vw,61rem)}
+.effectLayout{display:grid;grid-template-columns:46% 1fr;align-items:center;gap:2rem}
+#effectSplit{aspect-ratio:3/4;min-height:0;height:auto;max-height:none;border-radius:1.4rem}
+#effectBefore{clip-path:inset(0 calc(100% - var(--reveal)) 0 0)}
+#effectRange{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#effectLabel{font-size:1.32rem;line-height:1.24;letter-spacing:-.02em;margin-bottom:1.2rem;font-weight:600;display:block}
+#effectWall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.72rem}
+#effectWall button{border-radius:.6rem;overflow:hidden;aspect-ratio:3/4;display:block;background:#f5ebef}
+#effectWall img{width:100%;height:100%;object-fit:cover}
+#effectWall button[aria-pressed=true]{box-shadow:0 0 0 2px white,0 0 0 5px #ae355a}
+#effects74 p{margin:1.25rem 0 .8rem}
+#effects74 .pill{min-height:2.8rem}
+.effectAction{min-height:2.8rem}
+.book74 :focus-visible,.catalogLinks :focus-visible{outline:3px solid #e45289;outline-offset:4px}
+@media(max-width:49rem){
+ .catalogLinks,.tourAction{justify-content:center}
+ .catalogLinks{gap:0 .65rem;margin-top:.8rem}
+ .catalogLinks button{font-size:.9375rem}
+ .mast .lead .storeGroup{margin-top:.75rem}
+ .book74{padding:0 1rem 1.3rem}
+ .book74 header{padding:1.05rem 3rem 1rem 0}
+ #categories{gap:.4rem}
+ #categories button,.framing button{padding:.5rem .82rem;font-size:.875rem}
+ #styleGrid{gap:.85rem .6rem;margin-top:1rem}
+ #styleGrid li{font-size:.875rem}
+ .tile74{border-radius:.7rem}
+ #effects74{width:min(94vw,29rem)}
+ .effectLayout{display:block}
+ #effectSplit{width:min(100%,31dvh);margin:auto;border-radius:1rem}
+ #effectLabel{text-align:center;margin:.85rem 0;font-size:1.125rem}
+ #effectWall{gap:.54rem}
+ #effectWall button{aspect-ratio:1}
+ #effects74 p{font-size:.9rem;margin:.9rem auto .5rem;text-align:center}
+ .effectAction{text-align:center}
+ #demo .info{padding-block:1.25rem 1.6rem}
+ #demo .info h2{font-size:1.85rem}
+ #demo .info p{font-size:1rem}
+ #demo .split{height:36dvh;min-height:13.5rem}
+ .framing{margin:.6rem 0}
+}
+@media(prefers-reduced-motion:reduce){.playing .catalogLinks{animation:none}}
