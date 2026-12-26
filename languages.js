@@ -54,7 +54,7 @@ const PZ=(()=>{
    resolve()
   }
   script.onload=script.onerror=finish
-  script.src='lang-'+code+'.js?v=ios1'
+  script.src='lang-'+code+'.js?v=ios80'
   document.head.append(script)
   setTimeout(finish,12000)
  })
